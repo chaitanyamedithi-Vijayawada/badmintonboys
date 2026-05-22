@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badminton Boys</title>
+
+    <!-- Preload fonts for PWA -->
+<link rel="preload" href="/fonts/Exo2-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Exo2-Medium.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Exo2-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Exo2-Bold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Exo2-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Exo2-Black.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/BrunoAceSC-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/icon-512.png" />
+
+    <!-- PWA Manifest (Android) -->
+    
+    <meta name="theme-color" content="#040e10" />
+
+    <!-- iOS PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Badminton Boys" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Meta -->
+    <meta name="description" content="Badminton Boys — Session scheduling, payments and group management" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.init({
+          appId: "d4b596d7-2437-46e4-b883-cf06b43bc590",
+          notifyButton: { enable: false },
+          allowLocalhostAsSecureOrigin: true,
+          promptOptions: {
+            slidedown: {
+              prompts: [{
+                type: "push",
+                autoPrompt: true,
+                text: {
+                  actionMessage: "Get notified about sessions and updates!",
+                  acceptButton: "Allow",
+                  cancelButton: "No thanks"
+                },
+                delay: { pageViews: 1, timeDelay: 5 }
+              }]
+            }
+          }
+        });
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,462 @@
+/* Self-hosted fonts — replaces @import */
+@font-face {
+  font-family: 'Exo 2';
+  src: url('/fonts/Exo2-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Exo 2';
+  src: url('/fonts/Exo2-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Exo 2';
+  src: url('/fonts/Exo2-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Exo 2';
+  src: url('/fonts/Exo2-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Exo 2';
+  src: url('/fonts/Exo2-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Exo 2';
+  src: url('/fonts/Exo2-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bruno Ace SC';
+  src: url('/fonts/BrunoAceSC-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Midnight Smash Theme Upgrade */
+  --neon-cyan: #22c55e; /* Shifted from cyan to neon green */
+  --neon-lime: #10b981; 
+  --neon-pink: #3b82f6; /* Shifted to electric blue */
+  --neon-amber: #facc15;
+  --midnight-deep: transparent;
+  --midnight-card: rgba(255,255,255,0.06);
+  --midnight-surface: rgba(255,255,255,0.04);
+  
+  /* Theme defaults */
+  --bg-gradient: linear-gradient(155deg, #1e293b 0%, #2d3f5e 50%, #3d5278 100%);
+  --card-border: rgba(34,197,94,0.15); /* Green tint borders */
+  --accent: #22c55e;
+  --nav-border: rgba(34,197,94,0.18);
+  --text-primary: #f8fafc;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --top-color: #020617;
+  --nav-bg: rgba(2, 6, 23, 0.95);
+}
+
+* { 
+  box-sizing: border-box; 
+  -webkit-tap-highlight-color: transparent; 
+}
+
+html, body { 
+  overflow-x: hidden; 
+  max-width: 100vw; 
+  min-height: 100%; 
+  margin: 0; 
+}
+
+body {
+  font-family: 'Exo 2', system-ui, sans-serif;
+  overscroll-behavior: none;
+  /* Add these two lines to fix the theme! */
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+}
+
+#root { 
+  height: 100%; 
+  background: transparent; 
+}
+
+input, textarea, select { 
+  font-size: 16px !important; 
+}
+
+/* Rajdhani display font — applies to all semibold/bold text and headings */
+.font-semibold, .font-bold, .font-extrabold, .font-black,
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Bruno Ace SC', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Stat numbers and large figures get extra tracking */
+.text-xl.font-bold, .text-2xl.font-bold, .text-3xl.font-bold,
+.text-base.font-bold, .text-lg.font-bold {
+  font-family: 'Bruno Ace SC', system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+}
+
+/* Section labels / uppercase tracking text */
+.uppercase.font-semibold, .uppercase.font-medium, .uppercase.font-bold,
+.tracking-widest, .tracking-wider {
+  font-family: 'Bruno Ace SC', system-ui, sans-serif;
+}
+
+/* Custom Animation Snippets */
+@keyframes neonPulse {
+  0% { box-shadow: 0 0 5px rgba(34,197,94,0.2); }
+  50% { box-shadow: 0 0 20px rgba(34,197,94,0.6); }
+  100% { box-shadow: 0 0 5px rgba(34,197,94,0.2); }
+}
+
+@keyframes lineSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+@keyframes splashTitleIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.app-title-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(270deg, transparent, rgba(163,230,53,0.12), transparent);
+  animation: lineSlide 3s ease-in-out infinite 1.5s;
+}
+
+.app-name-animated {
+  font-family: 'Bruno Ace SC', system-ui, sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.splash-title-wrap {
+  text-align: center;
+  transition: opacity 0.5s ease 0.15s;
+}
+
+.splash-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  justify-content: center;
+  margin: 0;
+  animation: splashTitleIn 0.5s ease 0.5s both;
+}
+
+.splash-title-badminton {
+  font-family: 'Bruno Ace SC', system-ui, sans-serif;
+  font-size: clamp(30px, 8vw, 40px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0fdf4;
+  text-shadow: 0 0 24px rgba(52,211,153,0.4), 0 0 60px rgba(52,211,153,0.15);
+}
+
+.splash-title-boys {
+  font-family: 'Bruno Ace SC', system-ui, sans-serif;
+  font-size: clamp(30px, 8vw, 40px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #34d399;
+  text-shadow: 0 0 20px rgba(52,211,153,0.6), 0 0 50px rgba(52,211,153,0.25);
+}
+
+.splash-subtitle {
+  margin: 6px 0 0;
+  font-family: 'Exo 2', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ============================================
+   SPLASH SCREEN
+   ============================================ */
+
+   .splash-root {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(155deg, #020617 0%, #0f172a 50%, #1e293b 100%);
+    transition: opacity 0.7s ease;
+    overflow: hidden;
+  }
+  
+  /* Court lines background */
+  .splash-court {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  
+  .splash-court-line {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(52, 211, 153, 0.08);
+    border-radius: 4px;
+  }
+  
+  .splash-line-outer {
+    width: min(340px, 80vw);
+    height: min(520px, 80vh);
+  }
+  
+  .splash-line-inner {
+    width: min(260px, 60vw);
+    height: min(400px, 60vh);
+  }
+  
+  .splash-court-net {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(340px, 80vw);
+    height: 1px;
+    background: rgba(52, 211, 153, 0.12);
+  }
+  
+  .splash-court-service-l {
+    position: absolute;
+    left: calc(50% - min(130px, 30vw));
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: min(200px, 30vh);
+    background: rgba(52, 211, 153, 0.08);
+  }
+  
+  .splash-court-service-r {
+    position: absolute;
+    left: calc(50% + min(130px, 30vw));
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: min(200px, 30vh);
+    background: rgba(52, 211, 153, 0.08);
+  }
+  
+  /* Particles */
+  @keyframes splashParticle {
+    0%   { transform: rotate(var(--angle)) translateX(0) scale(0); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: rotate(var(--angle)) translateX(var(--dist)) scale(1); opacity: 0; }
+  }
+  
+  .splash-particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--color);
+    animation: splashParticle 1.2s ease-out var(--delay) both;
+    box-shadow: 0 0 6px var(--color);
+  }
+  
+  /* Center content */
+  .splash-center {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 1;
+  }
+  
+  /* Shuttlecock */
+  @keyframes splashShuttleBounce {
+    0%   { transform: translateY(-40px) scale(0.6) rotate(-20deg); opacity: 0; }
+    60%  { transform: translateY(6px) scale(1.05) rotate(5deg); opacity: 1; }
+    80%  { transform: translateY(-4px) scale(0.98) rotate(-2deg); }
+    100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  }
+  
+  .splash-shuttle-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: splashShuttleBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  
+  .splash-shuttle {
+    font-size: 52px;
+    filter: drop-shadow(0 0 16px rgba(52,211,153,0.5));
+    display: block;
+  }
+  
+  @keyframes splashRingPulse {
+    0%   { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  
+  .splash-shuttle-ring {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid rgba(52, 211, 153, 0.5);
+    animation: splashRingPulse 1s ease-out 0.4s both;
+  }
+  
+  /* Loading bar */
+  .splash-bar-track {
+    width: min(200px, 50vw);
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  
+  .splash-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #34d399, #22d3ee);
+    border-radius: 99px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 8px rgba(52,211,153,0.5);
+  }
+  
+  /* Bottom tagline */
+  .splash-tagline {
+    position: absolute;
+    bottom: 48px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Exo 2', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(52, 211, 153, 0.6);
+    transition: opacity 0.5s ease 0.3s;
+  }
+  
+  /* ============================================
+     VOTING ANIMATION
+     ============================================ */
+  
+  @keyframes voteIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  
+  @keyframes votePop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.12); }
+    70%  { transform: scale(0.96); }
+    100% { transform: scale(1); }
+  }
+  
+  @keyframes voteRipple {
+    0%   { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+  
+  .vote-row-enter {
+    animation: voteIn 0.3s ease both;
+  }
+  
+  .vote-btn-pop {
+    animation: votePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  
+  .vote-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid currentColor;
+    animation: voteRipple 0.5s ease-out both;
+    pointer-events: none;
+  }
+  
+  /* Progress bar */
+  @keyframes progressFill {
+    from { width: 0%; }
+  }
+  
+  .progress-bar-wrap {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22d3ee, #34d399);
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 6px rgba(34,211,238,0.3);
+    animation: progressFill 0.6s ease both;
+  }
+  
+  /* ============================================
+     NEON CARDS
+     ============================================ */
+  
+  .neon-card {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    backdrop-filter: blur(8px);
+  }
+  
+  .card-cyan  { border-color: rgba(34, 211, 238, 0.2); }
+  .card-lime  { border-color: rgba(163, 230, 53, 0.2); }
+  .card-emerald { border-color: rgba(52, 211, 153, 0.2); }
+  .card-rose  { border-color: rgba(251, 113, 133, 0.2); }
+  .card-amber { border-color: rgba(251, 191, 36, 0.2); }
+  .card-sky   { border-color: rgba(56, 189, 248, 0.2); }
+  .card-pink  { border-color: rgba(232, 121, 249, 0.2); }
+  
+  /* Low balance blink */
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+  
+  .blink {
+    animation: blink 1.2s ease-in-out infinite;
+  }

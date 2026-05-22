@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Badminton Boys"/>
+<title>Badminton Boys</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        gold: {
+          DEFAULT: '#D4AF37',
+          light: 'rgba(212,175,55,0.15)',
+          bright: '#FFD700',
+        }
+      },
+      fontFamily: {
+        sans: ['DM Sans', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "d4b596d7-2437-46e4-b883-cf06b43bc590",
+      notifyButton: {enable: false},
+      allowLocalhostAsSecureOrigin: true,
+      promptOptions: {
+        slidedown: {
+          prompts: [{
+            type: "push",
+            autoPrompt: true,
+            text: {
+              actionMessage: "Badminton Boys wants to send you session reminders!",
+              acceptButton: "Allow",
+              cancelButton: "No thanks"
+            },
+            delay: {pageViews: 1, timeDelay: 3}
+          }]
+        }
+      }
+    });
+  });
+</script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'DM Sans', sans-serif; overscroll-behavior: none; }
+
+  @keyframes borderFlash {
+    0%,100%{box-shadow:0 0 0px 0px rgba(212,175,55,0);border-color:rgba(212,175,55,0.3)}
+    50%{box-shadow:0 0 16px 4px rgba(212,175,55,0.5);border-color:rgba(212,175,55,1)}
+  }
+  @keyframes lineSlide {
+    0%{transform:translateX(-100%);opacity:0}
+    50%{opacity:1}
+    100%{transform:translateX(100%);opacity:0}
+  }
+  @keyframes titlePulse {
+    0%,100%{text-shadow:0 0 8px rgba(212,175,55,0.2)}
+    50%{text-shadow:0 0 24px rgba(212,175,55,0.8)}
+  }
+  @keyframes walkLeft {
+    0%{transform:translateX(0) scaleX(1)}
+    45%{transform:translateX(-14px) scaleX(1)}
+    50%{transform:translateX(-14px) scaleX(-1)}
+    95%{transform:translateX(0) scaleX(-1)}
+    100%{transform:translateX(0) scaleX(1)}
+  }
+  @keyframes walkRight {
+    0%{transform:translateX(0) scaleX(-1)}
+    45%{transform:translateX(14px) scaleX(-1)}
+    50%{transform:translateX(14px) scaleX(1)}
+    95%{transform:translateX(0) scaleX(1)}
+    100%{transform:translateX(0) scaleX(-1)}
+  }
+  @keyframes bodyBob {
+    0%,100%{transform:translateY(0)}
+    25%{transform:translateY(-2px)}
+    75%{transform:translateY(2px)}
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  @keyframes shuttleFly {
+    0%{transform:translateX(-100px) translateY(0) rotate(0deg);opacity:0}
+    10%{opacity:1}
+    50%{transform:translateX(50vw) translateY(-80px) rotate(180deg);opacity:1}
+    90%{opacity:1}
+    100%{transform:translateX(110vw) translateY(20px) rotate(360deg);opacity:0}
+  }
+  @keyframes screenFlash {
+    0%,100%{opacity:0} 50%{opacity:1}
+  }
+  @keyframes fireworkParticle {
+    0%{transform:translate(0,0);opacity:1}
+    100%{transform:translate(var(--tx),var(--ty));opacity:0}
+  }
+
+  .app-title-wrap { position:relative; display:block; text-align:center; width:100%; padding:8px 16px; border:1px solid rgba(212,175,55,0.4); border-radius:12px; overflow:hidden; animation:borderFlash 2.5s ease-in-out infinite; }
+  .app-title-wrap::before { content:''; position:absolute; top:0; left:0; width:40%; height:100%; background:linear-gradient(90deg,transparent,rgba(212,175,55,0.25),transparent); animation:lineSlide 2.5s ease-in-out infinite; }
+  .app-title-wrap::after { content:''; position:absolute; top:0; right:0; width:40%; height:100%; background:linear-gradient(270deg,transparent,rgba(212,175,55,0.25),transparent); animation:lineSlide 2.5s ease-in-out infinite 1.25s; }
+  .app-name-animated { font-size:20px; font-weight:700; color:#f1f5f9; animation:titlePulse 2.5s ease-in-out infinite; position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .app-name-animated span { color:#FFD700; }
+  .tiger-left { display:inline-block; animation:walkLeft 3s ease-in-out infinite; transform-origin:center; }
+  .tiger-right { display:inline-block; animation:walkRight 3s ease-in-out infinite; transform-origin:center; }
+  .tiger-bob { display:inline-block; animation:bodyBob 0.5s ease-in-out infinite; font-size:18px; }
+  .blink { animation:blink 1.2s step-start infinite; }
+  .shuttle-fly { position:fixed; top:40%; font-size:32px; z-index:9998; pointer-events:none; animation:shuttleFly 1.5s ease-in-out forwards; }
+  .screen-flash { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(226,75,74,0.3); z-index:9996; pointer-events:none; animation:screenFlash 0.5s ease-in-out 3; }
+  .firework-container { position:fixed; z-index:9997; pointer-events:none; }
+  .firework-particle { position:absolute; width:6px; height:6px; border-radius:50%; animation:fireworkParticle 0.8s ease-out forwards; }
+  .total-count { font-size:22px; font-weight:700; color:#10b981; vertical-align:middle; }
+  .tab { display:none; }
+  .tab.active { display:block; }
+  .nav-btn.active { color:#10b981; }
+  .nav-btn.active .nav-icon { color:#10b981; }
+  .nav-btn.active .nav-icon svg { stroke:#10b981; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:#334155; border-radius:2px; }
+
+  /* Gold border on inputs */
+  input:focus, select:focus { outline:none; border-color:#D4AF37 !important; box-shadow:0 0 0 1px rgba(212,175,55,0.3); }
+
+  /* Progress bar */
+  .progress-fill { height:100%; border-radius:4px; background:linear-gradient(90deg,#10b981,#FFD700); transition:width 0.5s ease; }
+
+  /* Starting popup */
+  .starting-popup { display:none; position:fixed; top:0; left:0; right:0; bottom:0; z-index:999; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; }
+  .starting-popup.show { display:flex; }
+
+  /* Monthly popup */
+  .monthly-popup { display:none; position:fixed; top:0; left:0; right:0; bottom:0; z-index:999; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; overflow-y:auto; }
+  .monthly-popup.show { display:flex; }
+
+  /* Name picker */
+  .name-picker-overlay { position:fixed; top:0; left:0; right:0; bottom:0; z-index:9999; background:rgba(0,0,0,0.95); display:flex; align-items:flex-end; justify-content:center; }
+
+  /* Toggle switch */
+  .toggle { width:40px; height:22px; border-radius:11px; background:#334155; position:relative; transition:background .2s; flex-shrink:0; cursor:pointer; }
+  .toggle.on { background:#10b981; }
+  .toggle-knob { width:18px; height:18px; border-radius:50%; background:#fff; position:absolute; top:2px; left:2px; transition:left .2s; box-shadow:0 1px 3px rgba(0,0,0,.4); }
+  .toggle.on .toggle-knob { left:20px; }
+
+  /* Court buttons */
+  .court-btn { width:38px; height:38px; border-radius:8px; border:1px solid #475569; background:#1e293b; font-size:14px; font-weight:600; cursor:pointer; color:#94a3b8; transition:all .15s; display:flex; align-items:center; justify-content:center; font-family:'DM Sans',sans-serif; }
+  .court-btn.booked { background:#10b981; border-color:#10b981; color:#fff; }
+  .court-pick-btn { padding:8px 14px; border-radius:8px; border:1px solid #D4AF37; background:transparent; color:#94a3b8; font-size:13px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all .15s; }
+  .court-pick-btn.active { background:#D4AF37; color:#000; font-weight:700; }
+
+  /* RSVP buttons */
+  .rsvp-btn { flex:1; padding:10px 4px; border-radius:8px; border:1px solid #334155; background:transparent; font-size:13px; font-weight:500; cursor:pointer; color:#94a3b8; font-family:'DM Sans',sans-serif; transition:all .15s; }
+  .rsvp-btn.going.active { background:rgba(16,185,129,0.15); border-color:#10b981; color:#10b981; }
+  .rsvp-btn.skip.active { background:rgba(239,68,68,0.15); border-color:#ef4444; color:#ef4444; }
+
+  /* Pay button */
+  .pay-btn { width:100%; padding:12px; border-radius:8px; background:#10b981; color:#fff; border:none; font-size:14px; font-weight:600; font-family:'DM Sans',sans-serif; cursor:pointer; margin-top:10px; }
+
+  /* Save button */
+  .save-btn { padding:8px 16px; background:#D4AF37; color:#000; border:none; border-radius:8px; font-size:13px; font-weight:600; font-family:'DM Sans',sans-serif; cursor:pointer; }
+
+  /* Send button */
+  .send-btn { width:40px; height:40px; border-radius:50%; background:#10b981; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+  /* Toast */
+  .toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:#1e293b; color:#f1f5f9; padding:10px 20px; border-radius:22px; font-size:13px; font-weight:500; opacity:0; transition:opacity .3s; pointer-events:none; z-index:998; white-space:nowrap; border:1px solid #D4AF37; }
+  .toast.show { opacity:1; }
+
+  /* Loading */
+  .loading { text-align:center; padding:30px; color:#64748b; font-size:14px; }
+
+  /* Name picker */
+  .name-pick-btn { width:100%; padding:14px 16px; border-radius:8px; border:1px solid #334155; background:transparent; color:#f1f5f9; font-size:15px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; text-align:left; display:flex; align-items:center; gap:12px; transition:background .15s; }
+  .name-pick-btn:active { background:rgba(212,175,55,0.1); }
+  .name-pick-av { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; flex-shrink:0; }
+
+  /* Admin pill */
+  .admin-pill { flex:1; display:flex; align-items:center; gap:8px; padding:8px 10px; background:#1e293b; border-radius:10px; border:1px solid rgba(212,175,55,0.3); }
+  .admin-av { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; flex-shrink:0; }
+
+  /* Wallet badge */
+  .wallet-badge { display:inline-flex; align-items:center; padding:3px 8px; border-radius:20px; font-size:12px; font-weight:600; margin-left:auto; flex-shrink:0; }
+  .wallet-ok { background:rgba(16,185,129,0.15); color:#10b981; }
+  .wallet-low { background:rgba(239,68,68,0.15); color:#ef4444; }
+
+  /* My balance */
+  .my-balance-bar { padding:16px; border-radius:12px; margin-bottom:12px; border:1px solid rgba(212,175,55,0.4); background:#1e293b; display:none; }
+  .my-balance-bar.show { display:block; }
+  .my-balance-amount { font-size:32px; font-weight:700; }
+  .my-balance-amount.ok { color:#10b981; }
+  .my-balance-amount.low { color:#ef4444; animation:blink 1s step-start infinite; }
+
+  /* Guest chip */
+  .guest-chip { display:inline-flex; align-items:center; padding:3px 9px; border-radius:20px; background:rgba(139,92,246,0.15); font-size:11px; color:#a78bfa; font-weight:500; }
+
+  /* Leaderboard */
+  .leaderboard-row { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; border:1px solid #1e293b; margin-bottom:7px; background:#0f172a; }
+  .sessions-bar-bg { height:5px; background:#1e293b; border-radius:3px; margin-top:4px; }
+  .sessions-bar { height:5px; background:#10b981; border-radius:3px; }
+
+  /* History card */
+  .history-card { background:#0f172a; border-radius:12px; border:1px solid #1e293b; padding:14px 16px; margin-bottom:10px; }
+
+  /* Quote bar */
+  .quote-bar { padding:10px 14px; background:rgba(212,175,55,0.06); border-radius:8px; border-left:3px solid #D4AF37; margin-bottom:12px; font-size:12px; font-style:italic; color:#94a3b8; line-height:1.6; }
+
+  /* Cancelled/Cutoff */
+  .cutoff-bar { display:flex; align-items:center; gap:7px; margin-top:10px; padding:8px 12px; background:rgba(251,191,36,0.08); border-radius:8px; border:1px solid rgba(251,191,36,0.2); }
+  .cancelled-bar { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; padding:12px; background:rgba(239,68,68,0.08); border-radius:8px; border:1px solid rgba(239,68,68,0.3); }
+
+  /* Nav dot */
+  .nav-dot { width:6px; height:6px; background:#ef4444; border-radius:50%; position:absolute; top:8px; right:calc(50% - 14px); }
+
+  /* Announce card */
+  .announce-card { background:#0f172a; border-radius:12px; border:1px solid #1e293b; padding:13px 15px; margin-bottom:8px; }
+
+  /* Fee row */
+  .fee-row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid #1e293b; font-size:14px; }
+  .fee-row:last-child { border-bottom:none; font-weight:600; }
+  .fee-lbl { color:#64748b; }
+
+  /* Progress */
+  .session-progress-wrap { margin-top:12px; }
+  .session-progress-label { display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-bottom:5px; }
+  .session-progress-bg { height:8px; background:#1e293b; border-radius:4px; overflow:hidden; border:1px solid rgba(212,175,55,0.2); }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 flex flex-col min-h-screen max-w-[430px] mx-auto">
+
+<!-- HEADER -->
+<div class="bg-slate-900 px-4 pt-12 pb-4 border-b border-slate-800 sticky top-0 z-50">
+  <div class="app-title-wrap mb-3">
+    <div class="app-name-animated">
+      <span>Badminton Boys</span>
+    </div>
+  </div>
+
+  <!-- Admin pills -->
+  <div class="flex gap-2 mb-1" id="admin-pills-section">
+    <div class="admin-pill">
+      <div class="admin-av bg-emerald-900 text-emerald-400" id="a1-av">ES</div>
+      <div><div class="text-sm font-medium text-slate-200" id="a1-name">Eswar</div><div class="text-xs text-slate-500">Admin</div></div>
+    </div>
+    <div class="admin-pill">
+      <div class="admin-av bg-violet-900 text-violet-400" id="a2-av">AG</div>
+      <div><div class="text-sm font-medium text-slate-200" id="a2-name">Arun</div><div class="text-xs text-slate-500">Admin</div></div>
+    </div>
+  </div>
+
+  <div class="admin-edit-panel hidden" id="admin-panel">
+    <div class="flex gap-2 mb-2 mt-2">
+      <div class="flex-1"><label class="text-xs text-slate-400">Lead admin</label><input id="a1-input" value="Eswar" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-slate-100"/></div>
+      <div class="flex-1"><label class="text-xs text-slate-400">Co-admin</label><input id="a2-input" value="Arun" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-slate-100"/></div>
+    </div>
+    <button class="save-btn w-full" onclick="saveAdmins()">Save admins</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="flex-1 overflow-y-auto pb-2" id="main-content">
+
+  <!-- HOME TAB -->
+  <div class="tab active p-4" id="tab-sessions">
+
+    <!-- Pay Arun -->
+    <div class="text-center mb-3 text-xs text-slate-500">
+      💰 Pay Arun — <span onclick="copyEmail()" class="text-yellow-400 font-medium cursor-pointer border-b border-dashed border-yellow-600">tap to copy email</span>
+      <span id="copy-tick" class="text-emerald-400 ml-1 hidden">✓ Copied!</span>
+    </div>
+
+    <!-- Enable notifications -->
+    <div id="notif-btn-bar" class="hidden mb-3">
+      <button onclick="enableNotifications()" class="w-full py-3 rounded-xl border border-yellow-600 bg-yellow-950 text-yellow-400 text-sm font-semibold">🔔 Enable session notifications</button>
+    </div>
+
+    <!-- Get started -->
+    <div id="no-name-bar" class="mb-3">
+      <button onclick="showNamePicker()" class="w-full py-4 rounded-xl border-2 border-yellow-500 bg-yellow-950 text-yellow-400 text-base font-bold">👋 Tap here to get started!</button>
+    </div>
+
+    <!-- My balance -->
+    <div class="my-balance-bar" id="my-balance-bar">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="text-xs text-slate-400 mb-1">Your balance</div>
+          <div class="my-balance-amount" id="my-balance-amount">$0.00</div>
+          <div class="text-xs text-slate-400 mt-1" id="my-balance-status"></div>
+        </div>
+        <button onclick="changeName()" class="text-xs px-3 py-1.5 rounded-lg border border-yellow-600 text-yellow-400 bg-transparent">Change name</button>
+      </div>
+      <div id="balance-details"></div>
+      <button class="pay-btn hidden" id="pay-btn" onclick="submitPayment()">I've paid $50 to admin</button>
+    </div>
+
+
+
+    <!-- Session sub-tabs -->
+    <div class="flex gap-1 mb-4 bg-slate-900 rounded-xl p-1 border border-slate-800" id="session-tabs">
+      <button id="tab-sat-btn" onclick="switchSessionTab('saturday')" class="flex-1 py-2 rounded-lg text-sm font-semibold transition-all bg-emerald-600 text-white">🗓 Saturday</button>
+      <button id="tab-tue-btn" onclick="switchSessionTab('tuesday')" class="flex-1 py-2 rounded-lg text-sm font-semibold transition-all text-slate-400">🗓 Tuesday</button>
+    </div>
+
+    <!-- Saturday session -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2" id="sat-session-sec" style="display:none">Saturday session</div>
+    <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 mb-4" id="sat-session-card" style="display:none">
+      <div class="flex justify-between items-start mb-1">
+        <div>
+          <div class="text-lg font-semibold text-slate-100">Saturday <span class="date-tag text-yellow-400 text-xs font-normal ml-1" id="sat-date"></span></div>
+          <div class="text-sm text-slate-400 mt-0.5">7:00 – 9:00 AM · Surrey Badminton Club</div>
+        </div>
+        <span class="text-xs px-3 py-1 rounded-full font-medium bg-emerald-950 text-emerald-400 border border-emerald-800" id="sat-badge">Open</span>
+      </div>
+
+      <!-- Cutoff / Cancelled -->
+      <div id="sat-cutoff-bar" class="cutoff-bar">
+        <span class="text-base">⚠️</span>
+        <span class="text-xs font-semibold text-yellow-400 blink" id="sat-cutoff-text">RSVP cutoff: Thursday 8:00 PM</span>
+      </div>
+      <div id="sat-cancelled" class="cancelled-bar hidden">
+        <span class="text-lg">❌</span>
+        <span class="text-base font-bold text-red-400 blink">SESSION CANCELLED</span>
+      </div>
+
+      <!-- Courts -->
+      <div class="text-xs text-slate-500 mt-3 mb-2">Courts booked</div>
+      <div class="flex gap-2 flex-wrap" id="sat-courts"></div>
+
+      <!-- Progress bar -->
+      <div class="session-progress-wrap">
+        <div class="session-progress-label"><span id="sat-progress-label">0 going</span><span id="sat-progress-max">Max 12 (3 courts)</span></div>
+        <div class="session-progress-bg"><div class="progress-fill" id="sat-progress-fill" style="width:0%"></div></div>
+      </div>
+
+      <!-- RSVP -->
+      <div class="flex gap-2 mt-3">
+        <button class="rsvp-btn going" onclick="rsvp(this,'saturday','going')">✓ Going</button>
+        <button class="rsvp-btn skip" onclick="rsvp(this,'saturday','skip')">✕ Not coming</button>
+      </div>
+
+      <!-- Guests -->
+      <div class="flex items-center justify-between mt-3 px-3 py-2.5 bg-slate-800 rounded-xl border border-yellow-900">
+        <span class="text-sm text-slate-400">Bringing guests</span>
+        <div class="flex items-center gap-3">
+          <button onclick="changeGuests('saturday',-1)" class="w-8 h-8 rounded-full border border-yellow-600 bg-transparent text-yellow-400 text-lg flex items-center justify-center">−</button>
+          <span id="sat-guest-count" class="text-lg font-bold text-yellow-400 min-w-[20px] text-center">0</span>
+          <button onclick="changeGuests('saturday',1)" class="w-8 h-8 rounded-full border border-yellow-600 bg-transparent text-yellow-400 text-lg flex items-center justify-center">+</button>
+        </div>
+      </div>
+
+      <!-- Attendance -->
+      <div class="text-xs text-slate-400 mt-3 mb-2" id="sat-attend-info">Loading...</div>
+      <div id="sat-strip"></div>
+    </div>
+
+    <!-- Tuesday session -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2 hidden" id="tue-session-sec">Tuesday session</div>
+    <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 mb-4" id="tue-session-card" style="display:none">
+      <div class="flex justify-between items-start mb-1">
+        <div>
+          <div class="text-lg font-semibold text-slate-100">Tuesday <span class="date-tag text-yellow-400 text-xs font-normal ml-1" id="tue-date"></span> <span class="text-xs px-2 py-0.5 rounded-full bg-violet-950 text-violet-400 border border-violet-800">Admin sets time</span></div>
+          <div class="text-sm text-slate-400 mt-0.5" id="tue-time-display">7:00 – 9:00 PM · Surrey Badminton Club</div>
+        </div>
+        <span class="text-xs px-3 py-1 rounded-full font-medium bg-blue-950 text-blue-400 border border-blue-800" id="tue-badge">Upcoming</span>
+      </div>
+
+      <!-- Time selector -->
+      <div class="flex items-center gap-2 mt-2">
+        <span class="text-xs text-slate-400">Time:</span>
+        <select id="tue-start" onchange="adminSaveTueTime()" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-sm text-slate-100">
+          <option>7:00 PM</option><option>6:00 PM</option>
+        </select>
+        <span class="text-xs text-slate-500">–</span>
+        <select id="tue-end" onchange="adminSaveTueTime()" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-sm text-slate-100">
+          <option>9:00 PM</option><option>8:00 PM</option>
+        </select>
+      </div>
+
+      <!-- Cutoff / Cancelled -->
+      <div id="tue-cutoff-bar" class="cutoff-bar">
+        <span class="text-base">⚠️</span>
+        <span class="text-xs font-semibold text-yellow-400 blink" id="tue-cutoff-text">RSVP cutoff: Monday 6:00 PM</span>
+      </div>
+      <div id="tue-cancelled" class="cancelled-bar hidden">
+        <span class="text-lg">❌</span>
+        <span class="text-base font-bold text-red-400 blink">SESSION CANCELLED</span>
+      </div>
+
+      <!-- Courts -->
+      <div class="text-xs text-slate-500 mt-3 mb-2">Courts booked</div>
+      <div class="flex gap-2 flex-wrap" id="tue-courts"></div>
+
+      <!-- Progress bar -->
+      <div class="session-progress-wrap">
+        <div class="session-progress-label"><span id="tue-progress-label">0 going</span><span id="tue-progress-max">Max 8 (2 courts)</span></div>
+        <div class="session-progress-bg"><div class="progress-fill" id="tue-progress-fill" style="width:0%"></div></div>
+      </div>
+
+      <!-- RSVP -->
+      <div class="flex gap-2 mt-3">
+        <button class="rsvp-btn going" onclick="rsvp(this,'tuesday','going')">✓ Going</button>
+        <button class="rsvp-btn skip" onclick="rsvp(this,'tuesday','skip')">✕ Not coming</button>
+      </div>
+
+      <!-- Guests -->
+      <div class="flex items-center justify-between mt-3 px-3 py-2.5 bg-slate-800 rounded-xl border border-yellow-900">
+        <span class="text-sm text-slate-400">Bringing guests</span>
+        <div class="flex items-center gap-3">
+          <button onclick="changeGuests('tuesday',-1)" class="w-8 h-8 rounded-full border border-yellow-600 bg-transparent text-yellow-400 text-lg flex items-center justify-center">−</button>
+          <span id="tue-guest-count" class="text-lg font-bold text-yellow-400 min-w-[20px] text-center">0</span>
+          <button onclick="changeGuests('tuesday',1)" class="w-8 h-8 rounded-full border border-yellow-600 bg-transparent text-yellow-400 text-lg flex items-center justify-center">+</button>
+        </div>
+      </div>
+
+      <!-- Attendance -->
+      <div class="text-xs text-slate-400 mt-3 mb-2" id="tue-attend-info">Loading...</div>
+      <div id="tue-strip"></div>
+    </div>
+
+    <!-- Next session message -->
+    <div id="next-session-msg" class="hidden bg-slate-900 rounded-2xl border border-slate-800 p-6 text-center mb-4">
+      <div class="text-4xl mb-3">🏸</div>
+      <div class="text-base font-semibold text-slate-100">Tuesday session is done!</div>
+      <div class="text-sm text-slate-400 mt-2">Tuesday RSVP opens again on <strong class="text-yellow-400">Saturday 9:00 AM</strong></div>
+    </div>
+  </div>
+
+  <!-- PLAYERS TAB -->
+  <div class="tab p-4" id="tab-players">
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 text-center">
+        <div class="text-2xl font-bold text-slate-100" id="total-player-count">26</div>
+        <div class="text-xs text-slate-500 mt-1">Players</div>
+      </div>
+      <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 text-center">
+        <div class="text-2xl font-bold text-red-400" id="low-balance-count">0</div>
+        <div class="text-xs text-slate-500 mt-1">Low balance</div>
+      </div>
+    </div>
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3" id="crown-player-name">Roster</div>
+    <!-- Add player -->
+    <div class="flex gap-2 mb-4">
+      <input id="new-player-input" placeholder="New player name..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100"/>
+      <button onclick="addPlayer()" class="px-4 py-2.5 rounded-xl bg-yellow-500 text-slate-900 text-sm font-bold">🔐 Add</button>
+    </div>
+    <div id="player-list"><div class="loading">Loading...</div></div>
+  </div>
+
+  <!-- FEES TAB -->
+  <div class="tab p-4" id="tab-fees">
+    <!-- Rental rate -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Court rental rate</div>
+    <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 mb-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-xs text-slate-400 mb-1">Rate per hour</div>
+          <div class="text-2xl font-bold text-yellow-400">$<span id="rent-display">22.70</span><span class="text-sm font-normal text-slate-400">/hr</span></div>
+          <div class="text-xs text-slate-500 mt-1">2hrs = $<span id="rent-total-display">45.40</span> per court</div>
+        </div>
+        <button onclick="editRent()" class="px-4 py-2 rounded-xl border border-yellow-600 bg-yellow-950 text-yellow-400 text-sm font-semibold">🔐 Edit</button>
+      </div>
+      <div id="rent-edit-panel" class="hidden mt-4 pt-4 border-t border-slate-800">
+        <div class="text-xs text-slate-400 mb-2">New rate per hour ($)</div>
+        <div class="flex gap-2">
+          <input id="rent-input" type="number" step="0.01" placeholder="e.g. 22.70" class="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-slate-100"/>
+          <button onclick="saveRent()" class="save-btn">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saturday fee -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2" id="sat-fee-sec">Saturday fee <span id="sat-fee-date" class="text-yellow-400 normal-case font-normal text-xs tracking-normal"></span></div>
+    <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 mb-4" id="sat-fee-card">
+      <div class="fee-row"><span class="fee-lbl">Rate per court</span><span class="text-slate-300 text-sm">$22.70/hr × 2hrs = $45.40</span></div>
+      <div class="fee-row"><span class="fee-lbl">Courts booked</span><span class="text-slate-300 text-sm" id="f-sat-courts">0</span></div>
+      <div class="fee-row"><span class="fee-lbl">Total court cost</span><span class="text-slate-300 text-sm" id="f-sat-total">$0.00</span></div>
+      <div class="fee-row"><span class="fee-lbl">Players + guests</span><span class="text-slate-300 text-sm" id="f-sat-players">0</span></div>
+      <div class="fee-row"><span class="fee-lbl">Per person</span><span class="text-emerald-400 text-base font-bold" id="f-sat-per">$0.00</span></div>
+    </div>
+
+    <!-- Tuesday fee -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2" id="tue-fee-sec">Tuesday fee <span id="tue-fee-date" class="text-yellow-400 normal-case font-normal text-xs tracking-normal"></span> <span id="tue-done-badge" class="hidden text-xs px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 normal-case font-normal tracking-normal">Session done ✓</span></div>
+    <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 mb-4" id="tue-fee-card">
+      <div class="fee-row"><span class="fee-lbl">Rate per court</span><span class="text-slate-300 text-sm">$22.70/hr × 2hrs = $45.40</span></div>
+      <div class="fee-row"><span class="fee-lbl">Courts booked</span><span class="text-slate-300 text-sm" id="f-tue-courts">0</span></div>
+      <div class="fee-row"><span class="fee-lbl">Total court cost</span><span class="text-slate-300 text-sm" id="f-tue-total">$0.00</span></div>
+      <div class="fee-row"><span class="fee-lbl">Players + guests</span><span class="text-slate-300 text-sm" id="f-tue-players">0</span></div>
+      <div class="fee-row"><span class="fee-lbl">Per person</span><span class="text-emerald-400 text-base font-bold" id="f-tue-per">$0.00</span></div>
+    </div>
+  </div>
+
+  <!-- ADMIN TAB -->
+  <div class="tab p-4" id="tab-wallet">
+
+    <!-- Admin funds -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Admin funds</div>
+    <div class="flex gap-2 mb-4">
+      <div class="flex-1">
+        <div class="text-xs text-slate-400 mb-1">Current funds available ($)</div>
+        <input id="admin-funds-input" type="number" step="0.01" placeholder="e.g. 2000" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100"/>
+      </div>
+      <button onclick="saveArunFunds()" class="self-end px-4 py-2.5 rounded-xl bg-yellow-500 text-slate-900 text-sm font-bold">Save</button>
+    </div>
+
+    <!-- Payment type -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Payment type</div>
+    <div class="flex gap-2 mb-3" id="payment-type-selector">
+      <button class="court-pick-btn active flex-1" onclick="selectPaymentType(this,'court')">🏸 Paid for court</button>
+      <button class="court-pick-btn flex-1" onclick="selectPaymentType(this,'expense')">💸 Expense</button>
+    </div>
+
+    <!-- Paid for court form -->
+    <div id="court-payment-form" class="flex flex-col gap-2 mb-4">
+      <div class="flex gap-2">
+        <div class="flex-1">
+          <div class="text-xs text-slate-400 mb-1">Amount paid ($)</div>
+          <input id="arun-paid-input" type="number" step="0.01" placeholder="e.g. 840"
+            oninput="validateCourtPayment()"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100"/>
+        </div>
+        <div class="flex-1">
+          <div class="text-xs text-slate-400 mb-1">Hours purchased</div>
+          <input id="arun-hours-input" type="number" step="0.5" placeholder="e.g. 37"
+            oninput="validateCourtPayment()"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100"/>
+        </div>
+      </div>
+      <button id="save-court-btn" onclick="saveArunPayment()" disabled
+        class="w-full py-3 rounded-xl text-sm font-bold transition-all duration-200 bg-slate-800 text-slate-500 cursor-not-allowed"
+        style="opacity:0.5">
+        Enter amount to save
+      </button>
+    </div>
+
+    <!-- Expense payment form -->
+    <div id="expense-payment-form" class="hidden flex-col gap-2 mb-4">
+      <div>
+        <div class="text-xs text-slate-400 mb-1">Amount ($)</div>
+        <input id="expense-amount-input" type="number" step="0.01" placeholder="e.g. 25" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100"/>
+      </div>
+      <div>
+        <div class="text-xs text-slate-400 mb-1">Description</div>
+        <input id="expense-desc-input" type="text" placeholder="e.g. Birdies, Equipment" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100"/>
+      </div>
+      <button onclick="saveExpensePayment()" class="w-full py-3 rounded-xl bg-yellow-500 text-slate-900 font-bold text-sm">Save expense</button>
+    </div>
+
+    <!-- Financial overview -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Financial overview</div>
+    <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 mb-4">
+      <div class="fee-row"><span class="fee-lbl">Admin funds</span><span class="text-yellow-400 font-bold" id="admin-funds-display">$0.00</span></div>
+      <div class="fee-row"><span class="fee-lbl">Paid to club</span><span class="text-red-400 text-sm font-medium" id="arun-paid-display">−$0.00</span></div>
+      <div class="fee-row"><span class="fee-lbl">Hours purchased</span><span class="text-slate-300 text-sm" id="arun-hours-display">0 hrs</span></div>
+      <div class="fee-row"><span class="fee-lbl">Hours used</span><span class="text-red-400 text-sm font-medium" id="arun-hours-used">−0 hrs</span></div>
+      <div class="fee-row"><span class="fee-lbl">Hours remaining</span><span class="text-emerald-400 text-sm font-semibold" id="arun-hours-remaining">0 hrs</span></div>
+      <div class="fee-row"><span class="fee-lbl">Expenses</span><span class="text-red-400 text-sm font-medium" id="arun-expenses">−$0.00</span></div>
+      <div class="fee-row"><span class="fee-lbl">Collected from players</span><span class="text-emerald-400 text-sm" id="arun-collected">+$0.00</span></div>
+
+
+      <div class="fee-row"><span class="fee-lbl">Current available funds</span><span class="font-bold text-base" id="arun-net">$0.00</span></div>
+    </div>
+
+    <!-- Manual overrides -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Manual overrides</div>
+    <div class="flex flex-col gap-2 mb-4">
+      <div class="flex gap-2 items-center"><span class="text-xs text-slate-400 w-32 flex-shrink-0">Hours used</span><input id="manual-hours-used" type="number" step="0.5" placeholder="e.g. 6 (3 courts×2)" class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100"/></div>
+      <div class="flex gap-2 items-center"><span class="text-xs text-slate-400 w-32 flex-shrink-0">Collected ($)</span><input id="manual-collected" type="number" step="0.01" placeholder="e.g. 362.40" class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100"/></div>
+      <div class="flex gap-2 items-center"><span class="text-xs text-slate-400 w-32 flex-shrink-0">Admin owes ($)</span><input id="manual-owed" type="number" step="0.01" placeholder="e.g. 477.60" class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100"/></div>
+      <div class="flex gap-2 items-center"><span class="text-xs text-slate-400 w-32 flex-shrink-0">Net position ($)</span><input id="manual-net" type="number" step="0.01" placeholder="e.g. 884.40" class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100"/></div>
+      <button onclick="saveManualOverrides()" class="w-full py-3 rounded-xl bg-yellow-500 text-slate-900 font-bold text-sm">Save overrides</button>
+    </div>
+
+    <!-- Fund history -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Fund history</div>
+    <div id="fund-history-list" class="mb-4"><div class="loading">Loading...</div></div>
+
+    <!-- Monthly report -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Monthly report</div>
+    <button onclick="showMonthlyReport()" class="w-full py-3 rounded-xl border border-yellow-600 bg-yellow-950 text-yellow-400 text-sm font-semibold mb-4">📊 View monthly report</button>
+
+    <!-- Court management -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Court management</div>
+    <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 mb-4">
+      <div class="text-xs text-slate-400 mb-2">Saturday courts</div>
+      <div class="flex gap-2 flex-wrap mb-3" id="admin-sat-courts"></div>
+      <div class="text-xs text-slate-400 mb-2 mt-2">Tuesday courts</div>
+      <div class="flex gap-2 flex-wrap" id="admin-tue-courts"></div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Notifications</div>
+    <div class="flex flex-col gap-2 mb-4">
+      <button onclick="scheduleReminders()" class="w-full py-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-sm font-medium">🔔 Schedule this week's reminders</button>
+      <button onclick="notifyLowBalancePlayers()" class="w-full py-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-sm font-medium">⚠️ Notify low balance players</button>
+      <button onclick="broadcastToAll()" class="w-full py-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-sm font-medium">📢 Broadcast to all players</button>
+    </div>
+
+    <!-- Pending payments -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Pending payments</div>
+    <div id="wallet-pending-list" class="mb-4"><div class="loading">Loading...</div></div>
+
+    <!-- All balances -->
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">All balances</div>
+    <div id="wallet-all-balances"></div>
+  </div>
+
+  <!-- HISTORY TAB -->
+  <div class="tab p-4" id="tab-history">
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Filter by player</div>
+    <div class="flex gap-2 mb-4">
+      <select id="history-player-filter" onchange="filterHistory()" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100">
+        <option value="">All players</option>
+      </select>
+      <select id="history-month-filter" onchange="filterHistory()" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100">
+        <option value="">All time</option>
+      </select>
+    </div>
+    <div id="history-summary" class="hidden px-4 py-3 rounded-xl border border-yellow-600 bg-yellow-950 mb-4 text-sm text-slate-100"></div>
+    <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Sessions</div>
+    <div id="history-list"><div class="loading">Loading...</div></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bg-slate-900 border-t border-slate-800 sticky bottom-0 z-50 pb-safe">
+  <div class="flex">
+    <button class="nav-btn flex-1 flex flex-col items-center gap-1 py-3 px-1 border-none bg-transparent text-slate-500 cursor-pointer" onclick="switchTab('sessions',this)">
+      <span class="nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-medium nav-label">Home</span>
+    </button>
+    <button class="nav-btn flex-1 flex flex-col items-center gap-1 py-3 px-1 border-none bg-transparent text-slate-500 cursor-pointer" onclick="switchTab('players',this)">
+      <span class="nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-medium nav-label">Players</span>
+    </button>
+    <button class="nav-btn flex-1 flex flex-col items-center gap-1 py-3 px-1 border-none bg-transparent text-slate-500 cursor-pointer" onclick="switchTab('fees',this)">
+      <span class="nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-medium nav-label">Fees</span>
+    </button>
+    <button class="nav-btn flex-1 flex flex-col items-center gap-1 py-3 px-1 border-none bg-transparent text-slate-500 cursor-pointer" onclick="switchTab('history',this)">
+      <span class="nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-medium nav-label">History</span>
+    </button>
+    <button class="nav-btn flex-1 flex flex-col items-center gap-1 py-3 px-1 border-none bg-transparent text-slate-500 cursor-pointer relative" onclick="switchTab('wallet',this)">
+      <span class="nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-medium nav-label">Admin</span>
+    </button>
+  </div>
+</div>
+
+<!-- Starting soon popup -->
+<div class="starting-popup" id="starting-popup">
+  <div class="bg-slate-900 rounded-2xl p-7 text-center border-2 border-emerald-500 max-w-xs mx-5">
+    <div class="text-5xl mb-3">🏸</div>
+    <div class="text-xl font-bold text-emerald-400 blink" id="starting-title">Session starting in 10 mins!</div>
+    <div class="text-sm text-slate-400 mt-2" id="starting-sub">Get to Surrey Badminton Club!</div>
+    <button onclick="document.getElementById('starting-popup').classList.remove('show')" class="mt-5 px-6 py-3 rounded-xl bg-emerald-500 text-slate-900 font-bold text-sm w-full">Got it!</button>
+  </div>
+</div>
+
+<!-- Monthly summary popup -->
+<div class="monthly-popup" id="monthly-popup">
+  <div class="bg-slate-900 rounded-2xl p-6 border border-yellow-600 max-w-sm mx-5 w-full">
+    <div class="text-lg font-bold text-yellow-400 mb-1">📊 Monthly Summary</div>
+    <div class="text-xs text-slate-400 mb-4" id="monthly-month"></div>
+    <div id="monthly-content"></div>
+    <button onclick="closeMonthly()" class="w-full py-3 rounded-xl bg-yellow-500 text-slate-900 font-bold text-sm mt-4">Got it! 🏸</button>
+  </div>
+</div>
+
+<!-- Name picker -->
+<div class="name-picker-overlay hidden" id="name-picker">
+  <div class="bg-slate-900 rounded-t-3xl border border-slate-700 px-5 pt-6 pb-10 w-full max-w-[430px] max-h-[85vh] overflow-y-auto">
+    <div class="text-xl font-bold text-yellow-400 text-center mb-1">👋 Who are you?</div>
+    <div class="text-sm text-slate-400 text-center mb-5">Pick your name — only asked once!</div>
+    <div class="flex flex-col gap-2" id="name-picker-list"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</body>
+</html>
+<script>
+
+const OS_APP_ID='d4b596d7-2437-46e4-b883-cf06b43bc590';
+const OS_API_KEY='kaisgflvdudseai4cagwmgomq';
+const SUPABASE_URL='https://vejgcmymbwdhriurhffm.supabase.co';
+const SUPABASE_KEY='sb_publishable_wF5jkiYvHz33K8IV1isAug_djTEEymM';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const ADMIN_PIN='1957';
+let pinVerified=false;
+let myName='';
+let rsvpData={saturday:{},tuesday:{}};
+let courtData={saturday:[1,2,3],tuesday:[1,2]};
+
+const COLORS=[
+  {bg:'rgba(29,158,117,0.2)',fg:'#5DCAA5'},{bg:'rgba(55,138,221,0.2)',fg:'#85B7EB'},
+  {bg:'rgba(186,117,23,0.2)',fg:'#FAC775'},{bg:'rgba(83,74,183,0.2)',fg:'#7F77DD'},
+  {bg:'rgba(216,90,48,0.2)',fg:'#F0997B'},{bg:'rgba(99,153,34,0.2)',fg:'#97C459'},
+  {bg:'rgba(212,83,126,0.2)',fg:'#ED93B1'},{bg:'rgba(136,135,128,0.2)',fg:'#B4B2A9'},
+  {bg:'rgba(226,75,74,0.2)',fg:'#F09595'},
+];
+
+const PLAYER_DATA=[
+  {name:'Aakash',balance:78.74},{name:'Anand',balance:95.77},
+  {name:'Arun',balance:50.00},{name:'Ashok',balance:0.00},
+  {name:'Bharath',balance:2.17},{name:'Chaitanya',balance:42.30},
+  {name:'Eswar',balance:44.44},{name:'Jagdeesh',balance:66.82},
+  {name:'Jatinder',balance:40.91},{name:'Malli',balance:66.52},
+  {name:'Maruthi Dr',balance:85.19},{name:'Naga',balance:74.57},
+  {name:'Navan',balance:54.12},{name:'Raghu',balance:36.19},
+  {name:'Rakesh',balance:2.17},{name:'Ram',balance:53.40},
+  {name:'Ravi',balance:59.71},{name:'Sachin',balance:63.21},
+  {name:'Sai',balance:21.98},{name:'Sandeep',balance:12.14},
+  {name:'Shailesh',balance:39.18},{name:'Siva',balance:107.89},
+  {name:'Srinivas',balance:22.53},{name:'Subash',balance:57.96},
+  {name:'Tarun',balance:40.70},{name:'Vamsi',balance:107.56}
+];
+
+let players=PLAYER_DATA.map((p,i)=>({
+  name:p.name,skill:null,balance:p.balance,
+  color:COLORS[i%COLORS.length],
+  initials:p.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)
+}));
+
+/* ---- Toast ---- */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+/* ---- Nav ---- */
+function switchTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='chat'){const d=document.getElementById('chat-dot');if(d)d.style.display='none';}
+  if(id==='stats')renderLeaderboard();
+  if(id==='teams'){updateTeamPreview();}
+  if(id==='history'){loadHistoryNoPin();return;}
+  if(id==='wallet'){
+    if(!verifyAdminPin()){
+      // Switch back to sessions tab
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+      document.getElementById('tab-sessions').classList.add('active');
+      document.querySelector('.nav-btn').classList.add('active');
+      showToast('Admin PIN required for Wallet 🔐');
+      return;
+    }
+    renderAdminWallet();
+  }
+}
+
+/* ---- Admin ---- */
+function toggleAdminEdit(){document.getElementById('admin-panel').classList.toggle('open');}
+async function saveAdmins(){
+  const n1=document.getElementById('a1-input').value.trim()||'Eswar';
+  const n2=document.getElementById('a2-input').value.trim()||'Arun';
+  await sb.from('settings').upsert([{key:'admin1',value:n1},{key:'admin2',value:n2}]);
+  applyAdmins(n1,n2);
+  document.getElementById('admin-panel').classList.remove('open');
+  showToast('Admins saved!');
+}
+function applyAdmins(n1,n2){
+  document.getElementById('a1-name').textContent=n1;
+  document.getElementById('a2-name').textContent=n2;
+  document.getElementById('a1-av').textContent=n1.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('a2-av').textContent=n2.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+}
+
+/* ---- PIN ---- */
+function verifyAdminPin(){
+  if(pinVerified)return true;
+  const entered=prompt('Admin PIN required:');
+  if(entered===ADMIN_PIN){pinVerified=true;setTimeout(()=>{pinVerified=false;},5*60*1000);return true;}
+  if(entered!==null)showToast('Incorrect PIN ❌');
+  return false;
+}
+
+/* ---- Dates ---- */
+function getNextWeekday(dayNum){
+  const today=new Date();
+  const result=new Date(today);
+  const diff=(dayNum-today.getDay()+7)%7;
+  result.setDate(today.getDate()+(diff===0?7:diff));
+  return result;
+}
+function formatDate(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+function injectDates(){
+  const sat=getNextWeekday(6);
+  const tue=getNextWeekday(2);
+  document.getElementById('sat-date').textContent=formatDate(sat);
+  document.getElementById('tue-date').textContent=formatDate(tue);
+}
+
+/* ---- Cutoff & Cancellation logic ---- */
+function checkCutoffs(){
+  const now=new Date();
+
+  // Saturday cutoff: Thursday 8pm of same week
+  const nextSat=getNextWeekday(6);
+  const satCutoff=new Date(nextSat);
+  satCutoff.setDate(nextSat.getDate()-2); // Thursday
+  satCutoff.setHours(20,0,0,0);
+
+  // Tuesday cutoff: Monday 6pm of same week
+  const nextTue=getNextWeekday(2);
+  const tueCutoff=new Date(nextTue);
+  tueCutoff.setDate(nextTue.getDate()-1); // Monday
+  tueCutoff.setHours(18,0,0,0);
+
+  updateSessionStatus('saturday',now,satCutoff,nextSat,'sat');
+  updateSessionStatus('tuesday',now,tueCutoff,nextTue,'tue');
+}
+
+function updateSessionStatus(day,now,cutoff,sessionDate,prefix){
+  const goingCount=Object.values(rsvpData[day]).filter(v=>v==='going').length;
+  const pastCutoff=now>cutoff;
+  const cancelled=pastCutoff&&goingCount<3;
+  const sessionStart=new Date(sessionDate);
+
+  // 10 min before session
+  const tenMinBefore=new Date(sessionStart.getTime()-10*60*1000);
+  const tenMinAfter=new Date(sessionStart.getTime()+10*60*1000);
+  if(now>=tenMinBefore&&now<=tenMinAfter&&goingCount>0){
+    document.getElementById('starting-title').textContent=`${day==='saturday'?'Saturday':'Tuesday'} session starting now!`;
+    document.getElementById('starting-sub').textContent='Get to Surrey Badminton Club! 🏸';
+    document.getElementById('starting-popup').classList.add('show');
+  }
+
+  const cutoffBar=document.getElementById(prefix+'-cutoff-bar');
+  const cancelledBar=document.getElementById(prefix+'-cancelled');
+  const badge=document.getElementById(prefix+'-badge');
+  const cutoffText=document.getElementById(prefix+'-cutoff-text');
+
+  if(cancelled){
+    cutoffBar.style.display='none';
+    cancelledBar.style.display='flex';
+    badge.className='badge badge-red';
+    badge.textContent='Cancelled';
+  } else if(pastCutoff){
+    cutoffBar.style.display='none';
+    cancelledBar.style.display='none';
+  } else {
+    cutoffBar.style.display='flex';
+    cancelledBar.style.display='none';
+    const cutoffLabel=day==='saturday'?'Thursday 8:00 PM':'Monday 6:00 PM';
+    cutoffText.textContent=`⚠️ RSVP cutoff: ${cutoffLabel}`;
+  }
+}
+
+/* ---- Courts ---- */
+function buildCourts(containerId,day){
+  const el=document.getElementById(containerId);el.innerHTML='';
+  const booked=courtData[day]||[];
+
+  if(booked.length===0){
+    el.innerHTML='<div style="font-size:13px;color:#64748b;padding:4px 0">No courts booked yet</div>';
+    return;
+  }
+
+  // Show booked courts as green pills only
+  booked.forEach(i=>{
+    const pill=document.createElement('div');
+    pill.style.cssText='display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:#10b981;border:1px solid #10b981;font-size:14px;font-weight:700;color:#fff';
+    pill.textContent=i;
+    el.appendChild(pill);
+  });
+}
+
+function buildAdminCourts(){
+  buildCourtEditor('admin-sat-courts','saturday');
+  buildCourtEditor('admin-tue-courts','tuesday');
+}
+
+function buildCourtEditor(containerId,day){
+  const el=document.getElementById(containerId);
+  if(!el)return;
+  el.innerHTML='';
+  for(let i=1;i<=9;i++){
+    const b=document.createElement('button');
+    const isBooked=courtData[day].includes(i);
+    b.style.cssText=`width:36px;height:36px;border-radius:8px;border:1px solid ${isBooked?'#10b981':'#475569'};background:${isBooked?'#10b981':'#1e293b'};font-size:13px;font-weight:600;color:${isBooked?'#fff':'#94a3b8'};cursor:pointer`;
+    b.textContent=i;
+    b.dataset.booked=isBooked?'1':'0';
+    b.onclick=()=>toggleCourt(b,i,day,containerId);
+    el.appendChild(b);
+  }
+}
+
+function showCourtEditor(containerId,day){
+  if(!verifyAdminPin())return;
+  const el=document.getElementById(containerId);
+  el.innerHTML='';
+  for(let i=1;i<=9;i++){
+    const b=document.createElement('button');
+    const isBooked=courtData[day].includes(i);
+    b.style.cssText=`width:36px;height:36px;border-radius:8px;border:1px solid ${isBooked?'#10b981':'#475569'};background:${isBooked?'#10b981':'#1e293b'};font-size:13px;font-weight:600;color:${isBooked?'#fff':'#94a3b8'};cursor:pointer`;
+    b.textContent=i;
+    b.dataset.booked=isBooked?'1':'0';
+    b.onclick=()=>toggleCourt(b,i,day,containerId);
+    el.appendChild(b);
+  }
+  const done=document.createElement('button');
+  done.style.cssText='padding:6px 14px;border-radius:8px;background:#10b981;color:#fff;border:none;font-size:12px;font-weight:600;cursor:pointer;margin-left:6px';
+  done.textContent='Done ✓';
+  done.onclick=()=>buildCourts(containerId,day);
+  el.appendChild(done);
+}
+async function toggleCourt(btn,num,day,containerId){
+  const isNowBooked=btn.dataset.booked!=='1';
+  btn.dataset.booked=isNowBooked?'1':'0';
+  btn.style.background=isNowBooked?'#10b981':'#1e293b';
+  btn.style.borderColor=isNowBooked?'#10b981':'#475569';
+  btn.style.color=isNowBooked?'#fff':'#94a3b8';
+  const cid=containerId||(day==='saturday'?'sat-courts':'tue-courts');
+  const booked=[...document.getElementById(cid).querySelectorAll('button[data-booked="1"]')].map(b=>parseInt(b.textContent)).filter(n=>!isNaN(n));
+  courtData[day]=booked;
+  await sb.from('settings').upsert({key:'courts_'+day,value:JSON.stringify(booked)});
+  showToast('Court '+num+' updated! ✓');
+  // Refresh home view
+  buildCourts(day==='saturday'?'sat-courts':'tue-courts',day);
+  recalcFees();
+}
+
+/* ---- RSVP ---- */
+async function rsvp(btn,day,status){
+  if(!myName){
+    const saved=(localStorage.getItem('lb_name')||'').trim();
+    if(saved){myName=saved;}
+    else{
+      const entered=prompt('Pick your name — you\'ll only be asked once!');
+      if(!entered)return;
+      myName=entered.trim();
+      localStorage.setItem('lb_name',myName);
+    }
+  }
+  // If cancelling after cutoff, mark for fee deduction anyway
+  const nowC=new Date();
+  const dayC=nowC.getDay();
+  const hourC=nowC.getHours();
+  let pastCutoffC=false;
+  if(day==='saturday')pastCutoffC=(dayC===4&&hourC>=20)||(dayC===5)||(dayC===6);
+  if(day==='tuesday')pastCutoffC=(dayC===1&&hourC>=18)||(dayC===2);
+  if(status==='skip'&&pastCutoffC&&rsvpData[day][myName]==='going'){
+    showToast('⚠️ Cancelling after cutoff — fee still applies!');
+    // Keep them in attendance for fee purposes
+    await sb.from('attendance').upsert({week:getWeekKey(),day,player_name:myName},{onConflict:'week,day,player_name'});
+  }
+  btn.closest('.rsvp-row').querySelectorAll('.rsvp-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  await sb.from('rsvps').upsert({day,player_name:myName,status},{onConflict:'day,player_name'});
+  // Notify all of RSVP change
+  const dayLabel=day==='saturday'?'Saturday':'Tuesday';
+  const goingCount=Object.values(rsvpData[day]).filter(v=>v==='going').length+(status==='going'?1:0);
+  if(status==='going'){
+    notifyAdminsOfRSVP(myName,day,goingCount);
+  } else if(status==='skip'){
+    await sendPushToAll(`❌ ${myName} is not joining ${dayLabel}`,`${goingCount} player${goingCount!==1?'s':''} still going`);
+  }
+  // Record attendance for stats
+  if(status==='going'){
+    const weekKey=getWeekKey();
+    await sb.from('attendance').upsert({week:weekKey,day,player_name:myName},{onConflict:'week,day,player_name'});
+  }
+  showToast('RSVP saved! ✓');
+  if(status==='going')flyShuttlecock();
+  loadRSVPs();
+}
+
+function getWeekKey(){
+  const now=new Date();
+  const year=now.getFullYear();
+  const start=new Date(year,0,1);
+  const week=Math.ceil(((now-start)/86400000+start.getDay()+1)/7);
+  return `${year}-W${week}`;
+}
+
+async function loadRSVPs(){
+  await loadGuests();
+  const {data}=await sb.from('rsvps').select('*');
+  if(!data)return;
+  rsvpData={saturday:{},tuesday:{}};
+  data.forEach(r=>{if(rsvpData[r.day])rsvpData[r.day][r.player_name]=r.status;});
+  renderAttendance('saturday','sat-attend-info','sat-strip');
+  renderAttendance('tuesday','tue-attend-info','tue-strip');
+  checkCutoffs();
+  recalcFees();
+  // Restore own RSVP buttons
+  if(myName){
+    ['saturday','tuesday'].forEach((day,i)=>{
+      const status=rsvpData[day][myName];
+      const cards=document.querySelectorAll('#tab-sessions .card');
+      if(cards[i]){
+        cards[i].querySelectorAll('.rsvp-btn').forEach(b=>b.classList.remove('active'));
+        if(status==='going')cards[i].querySelector('.rsvp-btn.going').classList.add('active');
+        if(status==='maybe')cards[i].querySelector('.rsvp-btn.maybe').classList.add('active');
+        if(status==='skip')cards[i].querySelector('.rsvp-btn.skip').classList.add('active');
+      }
+    });
+  }
+}
+
+let guestData={saturday:[],tuesday:[]};
+
+const guestCounts={saturday:0,tuesday:0};
+
+async function changeGuests(day,delta){
+  if(!myName){showNamePicker();return;}
+  const newCount=Math.max(0,Math.min(2,guestCounts[day]+delta));
+  guestCounts[day]=newCount;
+  const el=document.getElementById(day==='saturday'?'sat-guest-count':'tue-guest-count');
+  if(el)el.textContent=newCount;
+
+  const friends=[];
+  for(let i=1;i<=newCount;i++)friends.push({name:`Guest ${i}`});
+
+  await sb.from('guests').upsert({day,brought_by:myName,friends:JSON.stringify(friends)},{onConflict:'day,brought_by'});
+
+  if(delta>0&&newCount>0){
+    const dayLabel=day==='saturday'?'Saturday':'Tuesday';
+    showToast('Bringing '+newCount+' guest'+(newCount>1?'s':'')+' ✓');
+    await sendPushToAll(
+      `🏸 Guest added — ${dayLabel}`,
+      `${myName} is bringing ${newCount} guest${newCount>1?'s':''} to ${dayLabel}`
+    );
+  } else if(newCount===0){
+    showToast('No guests');
+  } else {
+    showToast('Bringing '+newCount+' guest'+(newCount>1?'s':'')+' ✓');
+  }
+  loadRSVPs();
+}
+
+async function loadGuests(){
+  const {data}=await sb.from('guests').select('*');
+  guestData={saturday:[],tuesday:[]};
+  if(data){
+    data.forEach(r=>{
+      try{
+        const friends=JSON.parse(r.friends||'[]');
+        if(guestData[r.day])guestData[r.day].push(...friends.map(f=>({...f,brought_by:r.brought_by})));
+        // Restore guest counter for current user
+        if(myName&&r.brought_by===myName){
+          guestCounts[r.day]=friends.length;
+          const el=document.getElementById(r.day==='saturday'?'sat-guest-count':'tue-guest-count');
+          if(el)el.textContent=friends.length;
+        }
+      }catch(e){}
+    });
+  }
+}
+
+function renderAttendance(day,infoId,stripId){
+  const d=rsvpData[day];
+  const going=Object.entries(d).filter(([,v])=>v==='going').map(([k])=>k);
+
+  const guests=guestData[day]||[];
+  const totalCount=going.length+guests.length;
+  let infoText='No RSVPs yet';
+  if(going.length>0||guests.length>0){
+    infoText=`Going (${going.length})`;
+    if(guests.length>0)infoText+=` · Guests (${guests.length})`;
+    infoText+=` = ${totalCount} total`;
+  }
+  if(going.length>0||guests.length>0){
+    const totalEl=document.getElementById(infoId);
+    totalEl.innerHTML=infoText.replace(`= ${totalCount} total`,`= <span class="total-count blink">${totalCount}</span> total`);
+  } else {
+    document.getElementById(infoId).textContent=infoText;
+  }
+  updateProgressBar(day);
+  const strip=document.getElementById(stripId);strip.innerHTML='';
+  going.forEach((name,i)=>{
+    const p=players.find(pl=>pl.name===name);
+    const bg=p?p.color.bg:'rgba(29,158,117,0.2)';
+    const fg=p?p.color.fg:'#5DCAA5';
+    const init=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(212,175,55,0.1)';
+    row.innerHTML=`
+      <span style="font-size:11px;font-weight:600;color:rgba(212,175,55,0.6);width:16px">${i+1}</span>
+      <div style="width:22px;height:22px;border-radius:50%;background:${bg};color:${fg};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600;flex-shrink:0">${init}</div>
+      <span style="font-size:12px;font-weight:500;color:var(--text);flex:1">${name}</span>
+      <span style="font-size:11px;color:#5DCAA5;font-weight:600">✓</span>`;
+    row.style.cssText='display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid rgba(212,175,55,0.08)';
+    strip.appendChild(row);
+  });
+  // Show guest names
+  guests.forEach((g,i)=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid rgba(212,175,55,0.08)';
+    const guestLabel=g.brought_by?`${g.brought_by}'s Guest`:'Guest';
+    row.innerHTML=`
+      <span style="font-size:11px;font-weight:600;color:rgba(212,175,55,0.6);width:16px">${going.length+i+1}</span>
+      <div style="width:22px;height:22px;border-radius:50%;background:rgba(83,74,183,0.2);color:#7F77DD;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600;flex-shrink:0">G</div>
+      <span style="font-size:12px;font-weight:500;color:#f1f5f9;flex:1">${guestLabel}</span>
+      <span style="font-size:11px;color:#7F77DD;font-weight:500">Guest</span>`;
+    strip.appendChild(row);
+  });
+}
+
+/* ---- Friends ---- */
+function toggleFriend(panelId,togId){
+  const tog=document.getElementById(togId);
+  const on=tog.classList.toggle('on');
+  document.getElementById(panelId).classList.toggle('open',on);
+}
+function addFriend(listId){
+  const r=document.createElement('div');r.className='friend-row';
+  r.innerHTML='<input placeholder="Friend\'s name"/><select><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>';
+  document.getElementById(listId).appendChild(r);
+}
+async function saveFriends(day,listId){
+  const rows=document.getElementById(listId).querySelectorAll('.friend-row');
+  const friends=[];
+  rows.forEach(r=>{const name=r.querySelector('input').value.trim();if(name)friends.push({name});});
+  if(!myName){myName=(localStorage.getItem('lb_name')||'').trim()||prompt('Your name:');if(!myName)return;}
+  await sb.from('guests').upsert({day,brought_by:myName,friends:JSON.stringify(friends)},{onConflict:'day,brought_by'});
+  showToast('Friends saved! ✓');
+  // Notify admins of guests
+  if(friends.length>0){
+    const dayLabel=day==='saturday'?'Saturday':'Tuesday';
+    const guestNames=friends.map(f=>f.name).join(', ');
+    try{
+      await sendPushToAll(
+        `🏸 Guest added — ${dayLabel}`,
+        `${myName} is bringing ${friends.length} guest${friends.length>1?'s':''}: ${guestNames}`
+      );
+    }catch(e){console.log('Guest notify error:',e);}
+  }
+  loadRSVPs();
+}
+
+/* ---- Tuesday time ---- */
+async function adminSaveTueTime(){
+  if(!verifyAdminPin()){await loadSettings();return;}
+  const s=document.getElementById('tue-start').value;
+  const e=document.getElementById('tue-end').value;
+  document.getElementById('tue-time-display').textContent=s+' – '+e+' · Surrey Badminton Club';
+  await sb.from('settings').upsert({key:'tue_time',value:JSON.stringify({start:s,end:e})});
+  showToast('Tuesday time updated! ✓');
+  // Notify all players
+  await sendPushToAll('🏸 Tuesday time changed!',`Tuesday session is now ${s} – ${e} at Surrey Badminton Club`);
+}
+
+/* ---- Players ---- */
+function updateCounts(){
+  const low=players.filter(p=>p.balance<15).length;
+  const tc=document.getElementById('total-player-count');
+  const lc=document.getElementById('low-balance-count');
+  if(tc)tc.textContent=players.length;
+  if(lc)lc.textContent=low;
+}
+function renderPlayers(){
+  const list=document.getElementById('player-list');list.innerHTML='';
+  players.forEach((p,i)=>{
+    const div=document.createElement('div');
+    const bal=p.balance||0;
+    const isLow=bal<15;
+    div.style.cssText='display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f172a;border-radius:12px;border:1px solid #1e293b;margin-bottom:6px;cursor:pointer;user-select:none';
+    div.innerHTML=`
+      <div style="width:36px;height:36px;border-radius:50%;background:${p.color.bg};color:${p.color.fg};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">${p.initials}</div>
+      <span style="font-size:14px;font-weight:500;color:#f1f5f9;flex:1">${p.name}</span>
+      <span style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:20px;background:${isLow?'rgba(239,68,68,0.15)':'rgba(16,185,129,0.15)'};color:${isLow?'#ef4444':'#10b981'};flex-shrink:0">$${bal.toFixed(2)}</span>`;
+    // Long press to delete
+    let pressTimer;
+    div.addEventListener('touchstart',()=>{
+      pressTimer=setTimeout(()=>{
+        if(!verifyAdminPin())return;
+        if(confirm('Delete '+p.name+'? This cannot be undone.')){
+          deletePlayer(i);
+        }
+      },700);
+    });
+    div.addEventListener('touchend',()=>clearTimeout(pressTimer));
+    div.addEventListener('touchmove',()=>clearTimeout(pressTimer));
+    // Mouse long press (desktop)
+    div.addEventListener('mousedown',()=>{
+      pressTimer=setTimeout(()=>{
+        if(!verifyAdminPin())return;
+        if(confirm('Delete '+p.name+'? This cannot be undone.')){
+          deletePlayer(i);
+        }
+      },700);
+    });
+    div.addEventListener('mouseup',()=>clearTimeout(pressTimer));
+    div.addEventListener('mouseleave',()=>clearTimeout(pressTimer));
+    list.appendChild(div);
+  });
+  updateCounts();
+}
+function editRent(){
+  if(!verifyAdminPin())return;
+  const panel=document.getElementById('rent-edit-panel');
+  panel.style.display=panel.style.display==='none'?'block':'none';
+  document.getElementById('rent-input').value=(RATE_PER_COURT/2).toFixed(2);
+}
+
+async function saveRent(){
+  const val=parseFloat(document.getElementById('rent-input').value);
+  if(isNaN(val)||val<=0){showToast('Enter a valid amount!');return;}
+  RATE_PER_COURT=val*2; // per hour x 2hrs
+  document.getElementById('rent-display').textContent=val.toFixed(2);
+  document.getElementById('rent-total-display').textContent=RATE_PER_COURT.toFixed(2);
+  const rateEl=document.getElementById('f-rate');
+  if(rateEl)rateEl.textContent=val.toFixed(2);
+  document.getElementById('rent-edit-panel').style.display='none';
+  await sb.from('settings').upsert({key:'court_rate',value:val.toFixed(2)});
+  recalcFees();
+  showToast('Court rate updated to $'+val.toFixed(2)+'/hr ✓');
+}
+
+async function addPlayer(){
+  if(!verifyAdminPin())return;
+  const input=document.getElementById('new-player-input');
+  const name=input.value.trim();
+  if(!name){showToast('Enter a player name!');return;}
+  if(players.find(p=>p.name===name)){showToast('Player already exists!');return;}
+  const colorIdx=players.length%COLORS.length;
+  const newPlayer={
+    name,skill:null,balance:50,
+    color:COLORS[colorIdx],
+    initials:name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)
+  };
+  players.push(newPlayer);
+  await sb.from('wallets').upsert({player_name:name,balance:50},{onConflict:'player_name'});
+  input.value='';
+  renderPlayers();
+  showToast(name+' added! ✓');
+}
+
+async function deletePlayer(i){
+  if(!verifyAdminPin())return;
+  const p=players[i];
+  const confirmed=window.confirm(`Remove ${p.name} from the roster?`);
+  if(!confirmed)return;
+  players.splice(i,1);
+  await sb.from('players').delete().eq('name',p.name);
+  await sb.from('rsvps').delete().eq('player_name',p.name);
+  await sb.from('wallets').delete().eq('player_name',p.name);
+  renderPlayers();
+  showToast(p.name+' removed! ✓');
+}
+
+async function setSkill(i,val,selectEl){
+  if(!verifyAdminPin()){
+    // Revert the select back to previous value
+    selectEl.value=players[i].skill||'';
+    return;
+  }
+  players[i].skill=val||null;updateCounts();
+  await sb.from('players').upsert({name:players[i].name,skill:val||null},{onConflict:'name'});
+  showToast('Skill saved! ✓');
+}
+async function loadPlayers(){
+  const {data}=await sb.from('players').select('*');
+  if(data){data.forEach(r=>{const p=players.find(pl=>pl.name===r.name);if(p)p.skill=r.skill||null;});}
+  renderPlayers();
+}
+
+/* ---- Teams ---- */
+let selectedCourts=1;
+const selectedPerTeam=4;
+
+function selectCourts(btn,num){
+  document.querySelectorAll('#court-selector .court-pick-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedCourts=num;
+  updateTeamPreview();
+}
+
+
+
+function getGoingPlayers(){
+  const goingSat=Object.entries(rsvpData.saturday).filter(([,v])=>v==='going').map(([k])=>k);
+  const goingTue=Object.entries(rsvpData.tuesday).filter(([,v])=>v==='going').map(([k])=>k);
+  const goingNames=goingSat.length>=goingTue.length?goingSat:goingTue;
+  return goingNames.length>0?players.filter(p=>goingNames.includes(p.name)):[];
+}
+
+function updateTeamPreview(){
+  const goingPool=getGoingPlayers();
+  const totalPlayers=goingPool.length;
+  const teamsNeeded=selectedCourts*2;
+  const totalSpots=teamsNeeded*2;
+  const bench=Math.max(0,totalPlayers-totalSpots);
+  const preview=document.getElementById('team-preview');
+  if(preview){
+    preview.innerHTML=`<strong style="color:var(--gold-bright)">${totalPlayers} players</strong> going · <strong style="color:var(--gold-bright)">${selectedCourts} court${selectedCourts>1?'s':''}</strong> → <strong style="color:var(--gold-bright)">${teamsNeeded} teams</strong> of 2${bench>0?` · <span style="color:var(--amber)">${bench} on bench</span>`:totalPlayers===0?' · <span style="color:var(--red)">No RSVPs yet</span>':''}`;
+  }
+}
+
+function shuffleTeams(){
+  const totalPlayers=parseInt(document.getElementById('players-slider').value);
+  // Use only players who RSVPd Going
+  let pool=getGoingPlayers().slice().sort(()=>Math.random()-.5);
+
+  const teamsNeeded=selectedCourts*2;
+  const totalSpots=teamsNeeded*2; // 2 players per team always
+  const out=document.getElementById('teams-output');
+
+  // Shuffle pool and take only what fits (2 per team)
+  const playing=pool.slice(0,totalSpots);
+  const benchPlayers=pool.slice(totalSpots);
+
+  // Build teams of exactly 2
+  const teams=[];
+  for(let i=0;i<teamsNeeded;i++){
+    teams.push([playing[i*2],playing[i*2+1]].filter(Boolean));
+  }
+
+  const teamColors=['#5DCAA5','#85B7EB','#FAC775','#ED93B1','#97C459','#F09595','#7F77DD','#B4B2A9','#5DCAA5','#85B7EB'];
+
+  const benchHtml=benchPlayers.length>0?`<div style="margin-top:14px;padding:10px 12px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--gold)"><div style="font-size:11px;font-weight:600;color:var(--amber);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">🪑 Bench (${benchPlayers.length})</div><div style="display:flex;gap:6px;flex-wrap:wrap">${benchPlayers.map(p=>`<div class="tchip"><div class="tchip-av" style="background:${p.color.bg};color:${p.color.fg}">${p.initials}</div>${p.name}</div>`).join('')}</div></div>`:'';
+
+  out.innerHTML=`<div class="pairs-info">🏸 ${selectedCourts} court${selectedCourts>1?'s':''} · ${teamsNeeded} teams of 2 · ${playing.length} playing${benchPlayers.length>0?` · ${benchPlayers.length} on bench`:''}</div>`+
+    Array.from({length:selectedCourts},(_,courtIdx)=>{
+      const t1=teams[courtIdx*2]||[];
+      const t2=teams[courtIdx*2+1]||[];
+      const chipHtml=t=>t.map(p=>`<div class="tchip"><div class="tchip-av" style="background:${p.color.bg};color:${p.color.fg}">${p.initials}</div>${p.name}</div>`).join('');
+      return `<div style="font-size:11px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-top:12px;margin-bottom:6px">Court ${courtIdx+1}</div>
+        <div class="team-card" style="margin-bottom:4px"><div class="team-title" style="color:${teamColors[courtIdx*2]}">Team ${courtIdx*2+1}</div><div class="team-chips">${chipHtml(t1)}</div></div>
+        <div style="text-align:center;font-size:12px;color:var(--text3);margin:4px 0">vs</div>
+        <div class="team-card"><div class="team-title" style="color:${teamColors[courtIdx*2+1]}">Team ${courtIdx*2+2}</div><div class="team-chips">${chipHtml(t2)}</div></div>`;
+    }).join('')+benchHtml;
+}
+
+/* ---- Fees ---- */
+let RATE_PER_COURT=45.40; // $22.70/hr x 2hrs — updated by admin
+
+function recalcFees(){
+  // Show fee for current active session
+  const now=new Date();
+  const day=now.getDay();
+  const hour=now.getHours();
+  // Sat 9am → Tue 9pm = Tuesday session
+  // Tue 9pm → Sat 9am = Saturday session
+  const activeDay=((day===6&&hour>=9)||(day===0)||(day===1)||(day===2&&hour<21))?'tuesday':'saturday';
+  const dayLabel=document.getElementById('current-fee-sec');
+  if(dayLabel)dayLabel.textContent=(activeDay==='saturday'?'Saturday':'Tuesday')+' session fee';
+
+  const bookedCourts=courtData[activeDay]?courtData[activeDay].length:0;
+  const totalCost=bookedCourts*RATE_PER_COURT;
+  const goingPlayers=Object.values(rsvpData[activeDay]).filter(v=>v==='going').length;
+  const guests=(guestData[activeDay]||[]).length;
+  const totalPeople=goingPlayers+guests;
+  const perPerson=totalPeople>0?totalCost/totalPeople:0;
+
+  const rateEl=document.getElementById('f-rate');
+  const courtsEl=document.getElementById('f-courts');
+  const totalEl=document.getElementById('f-total');
+  const playersEl=document.getElementById('f-players-going');
+  const perEl=document.getElementById('f-per-person');
+  if(rateEl)rateEl.textContent=(RATE_PER_COURT/2).toFixed(2);
+  if(courtsEl)courtsEl.textContent=bookedCourts;
+  if(totalEl)totalEl.textContent='$'+totalCost.toFixed(2);
+  if(playersEl)playersEl.textContent=totalPeople;
+  if(perEl)perEl.textContent=totalPeople>0?'$'+perPerson.toFixed(2):'–';
+}
+
+/* ---- Chat ---- */
+async function loadChat(){
+  const {data}=await sb.from('messages').select('*').order('created_at',{ascending:true}).limit(50);
+  const list=document.getElementById('chat-list');
+  if(!data||data.length===0){list.innerHTML='<div class="loading">No messages yet. Say hi! 👋</div>';return;}
+  list.innerHTML='';
+  data.forEach(m=>appendMsg(m));
+  list.lastChild&&list.lastChild.scrollIntoView();
+}
+function appendMsg(m){
+  const list=document.getElementById('chat-list');
+  const existing=list.querySelector('.loading');if(existing)list.innerHTML='';
+  const card=document.createElement('div');card.className='msg-card';
+  const t=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const d=new Date(m.created_at).toLocaleDateString([],{month:'short',day:'numeric'});
+  card.innerHTML=`<div class="msg-from">${m.sender}</div><div class="msg-text">${m.text}</div><div class="msg-time">${d} ${t}</div>`;
+  list.appendChild(card);
+}
+async function sendMsg(){
+  const inp=document.getElementById('msg-input');
+  const full=inp.value.trim();if(!full)return;
+  let sender=myName||'Player',text=full;
+  if(full.includes(':')){const idx=full.indexOf(':');sender=full.slice(0,idx).trim();text=full.slice(idx+1).trim();}
+  if(!text)return;
+  await sb.from('messages').insert({sender,text});
+  inp.value='';showToast('Sent! ✓');
+}
+
+
+/* ---- Stats / Leaderboard ---- */
+async function renderLeaderboard(){
+  const now=new Date();
+  const monthStart=new Date(now.getFullYear(),now.getMonth(),1).toISOString();
+  const {data}=await sb.from('attendance').select('*').gte('created_at',monthStart).order('created_at',{ascending:false});
+  if(!data||data.length===0){document.getElementById('leaderboard').innerHTML='<div class="loading">No data yet this month.</div>';return;}
+
+  const counts={};
+  data.forEach(r=>{counts[r.player_name]=(counts[r.player_name]||0)+1;});
+  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const maxSessions=sorted[0]?sorted[0][1]:1;
+  const totalSessions=new Set(data.map(r=>r.week+'_'+r.day)).size;
+  const avgPlayers=data.length/Math.max(totalSessions,1);
+
+  document.getElementById('total-sessions-count').textContent=totalSessions;
+  document.getElementById('top-player-count').textContent=maxSessions;
+  document.getElementById('avg-players-count').textContent=Math.round(avgPlayers);
+
+  const lb=document.getElementById('leaderboard');lb.innerHTML='';
+  sorted.forEach(([name,count],i)=>{
+    const p=players.find(pl=>pl.name===name);
+    const bg=p?p.color.bg:'rgba(29,158,117,0.2)';
+    const fg=p?p.color.fg:'#5DCAA5';
+    const init=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const rankClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+    const pct=Math.round((count/maxSessions)*100);
+    const row=document.createElement('div');row.className='leaderboard-row';
+    row.innerHTML=`<span class="rank ${rankClass}">${i+1}</span><div class="av" style="background:${bg};color:${fg};width:32px;height:32px;font-size:11px">${init}</div><div class="sessions-bar-wrap"><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px">${name}</div><div class="sessions-bar-bg"><div class="sessions-bar" style="width:${pct}%"></div></div></div><span class="sessions-count">${count}</span>`;
+    lb.appendChild(row);
+  });
+}
+
+/* ---- Settings ---- */
+async function loadSettings(){
+  const {data}=await sb.from('settings').select('*');
+  if(!data)return;
+  const s={};data.forEach(r=>s[r.key]=r.value);
+  if(s.admin1||s.admin2)applyAdmins(s.admin1||'Eswar',s.admin2||'Arun');
+  if(s.court_rate){
+    const rate=parseFloat(s.court_rate);
+    RATE_PER_COURT=rate*2;
+    const rd=document.getElementById('rent-display');
+    const rtd=document.getElementById('rent-total-display');
+    if(rd)rd.textContent=rate.toFixed(2);
+    if(rtd)rtd.textContent=RATE_PER_COURT.toFixed(2);
+  }
+  if(s.cancelled_saturday)updateCancelledUI('saturday',s.cancelled_saturday==='true');
+  if(s.cancelled_tuesday)updateCancelledUI('tuesday',s.cancelled_tuesday==='true');
+  if(s.courts_saturday){courtData.saturday=JSON.parse(s.courts_saturday);buildCourts('sat-courts','saturday');}
+  if(s.courts_tuesday){courtData.tuesday=JSON.parse(s.courts_tuesday);buildCourts('tue-courts','tuesday');}
+  if(s.tue_time){
+    const t=JSON.parse(s.tue_time);
+    document.getElementById('tue-start').value=t.start;
+    document.getElementById('tue-end').value=t.end;
+    document.getElementById('tue-time-display').textContent=t.start+' – '+t.end+' · Surrey Badminton Club';
+  }
+}
+
+/* ---- Realtime ---- */
+function setupRealtime(){
+  sb.channel('rsvps-ch').on('postgres_changes',{event:'*',schema:'public',table:'rsvps'},()=>loadRSVPs()).subscribe();
+  sb.channel('msg-ch').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},(payload)=>{
+    appendMsg(payload.new);
+    const chatTab=document.getElementById('tab-chat');
+    if(!chatTab.classList.contains('active')){const dot=document.getElementById('chat-dot');if(dot)dot.style.display='block';}
+  }).subscribe();
+  sb.channel('players-ch').on('postgres_changes',{event:'*',schema:'public',table:'players'},()=>loadPlayers()).subscribe();
+  sb.channel('settings-ch').on('postgres_changes',{event:'*',schema:'public',table:'settings'},()=>loadSettings()).subscribe();
+}
+
+/* ---- Session visibility ---- */
+// Tuesday card visible: Saturday 9am → Tuesday 9pm
+// Saturday card visible: Tuesday 9pm → Saturday 9am (next week)
+function updateSessionVisibility(){
+  const now=new Date();
+  const day=now.getDay(); // 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
+  const hour=now.getHours();
+
+  // After Tue 9pm → show Saturday only (next session)
+  // Tue before 9pm → show Tuesday only
+  // Sat 7am → Mon midnight → show both
+  // Mon → Tue → show Tuesday only
+
+  const satSec=document.getElementById('sat-session-sec');
+  const satCard=document.getElementById('sat-session-card');
+  const tueSec=document.getElementById('tue-session-sec');
+  const tueCard=document.getElementById('tue-session-card');
+  const nextMsg=document.getElementById('next-session-msg');
+
+  let showSat=false, showTue=false;
+
+  // After Sat 9am → show Tuesday only (Saturday done, next is Tuesday)
+  // After Tue 9pm → show Saturday only (Tuesday done, next is Saturday)
+  if((day===6&&hour>=9)||(day===0)||(day===1)||(day===2&&hour<21)){
+    // Sat 9am → Tue 9pm: show TUESDAY only
+    showSat=false; showTue=true;
+  } else {
+    // Tue 9pm → Sat 9am: show SATURDAY only
+    showSat=true; showTue=false;
+  }
+
+  if(satSec)satSec.style.display=showSat?'block':'none';
+  if(satCard)satCard.style.display=showSat?'block':'none';
+  if(tueSec)tueSec.style.display=showTue?'block':'none';
+  if(tueCard)tueCard.style.display=showTue?'block':'none';
+  if(nextMsg)nextMsg.style.display='none';
+
+  // Match fee visibility to session visibility
+  const satFeeSec=document.getElementById('sat-fee-sec');
+  const satFeeCard=document.getElementById('sat-fee-card');
+  const tueFeeSec=document.getElementById('tue-fee-sec');
+  const tueFeeCard=document.getElementById('tue-fee-card');
+  const showSatFee=satSec&&satSec.style.display!=='none';
+  if(satFeeSec)satFeeSec.style.display=showSatFee?'block':'none';
+  if(satFeeCard)satFeeCard.style.display=showSat?'block':'none';
+  if(tueFeeSec)tueFeeSec.style.display='block';
+  if(tueFeeCard)tueFeeCard.style.display='block';
+}
+
+/* ---- Auto reset after session ends ---- */
+async function checkAutoReset(){
+  const now=new Date();
+  const day=now.getDay();
+  const hour=now.getHours();
+  const minute=now.getMinutes();
+
+  // Saturday session ends at 9am → clear + show Tuesday fresh
+  if(day===6&&(hour>9||(hour===9&&minute>=0))){
+    const lastReset=localStorage.getItem('lb_reset_sat');
+    const thisWeek=getWeekKey();
+    if(lastReset!==thisWeek){
+      await deductFeeFromWallets('saturday');
+      // Save courts used for this session for hours tracking
+      const satCourts=courtData['saturday']?courtData['saturday'].length:3;
+      await sb.from('settings').upsert({key:'session_courts_'+thisWeek+'_saturday',value:String(satCourts)});
+      await sb.from('rsvps').delete().eq('day','saturday');
+      await sb.from('guests').delete().eq('day','saturday');
+      await sb.from('settings').upsert({key:'cancelled_saturday',value:'false'});
+      localStorage.setItem('lb_reset_sat',thisWeek);
+      showToast('Saturday done! See you Tuesday 🏸');
+      loadRSVPs();
+    }
+  }
+
+  // Tuesday session ends at 9pm → clear + show Saturday fresh
+  if(day===2&&(hour>21||(hour===21&&minute>=0))){
+    const lastReset=localStorage.getItem('lb_reset_tue');
+    const thisWeek=getWeekKey();
+    if(lastReset!==thisWeek){
+      await deductFeeFromWallets('tuesday');
+      // Save courts used for this session for hours tracking
+      const tueCourts=courtData['tuesday']?courtData['tuesday'].length:2;
+      await sb.from('settings').upsert({key:'session_courts_'+thisWeek+'_tuesday',value:String(tueCourts)});
+      await sb.from('rsvps').delete().eq('day','tuesday');
+      await sb.from('guests').delete().eq('day','tuesday');
+      await sb.from('settings').upsert({key:'cancelled_tuesday',value:'false'});
+      localStorage.setItem('lb_reset_tue',thisWeek);
+      showToast('Tuesday done! See you Saturday 🏸');
+      loadRSVPs();
+    }
+  }
+
+  updateSessionVisibility();
+}
+
+/* ---- Wallet ---- */
+async function loadWallets(){
+  const {data}=await sb.from('wallets').select('*');
+  const existing=data?data.map(r=>r.player_name):[];
+  const toInsert=players.filter(p=>!existing.includes(p.name)).map(p=>({player_name:p.name,balance:p.balance}));
+  if(toInsert.length>0)await sb.from('wallets').upsert(toInsert,{onConflict:'player_name',ignoreDuplicates:true});
+  const {data:fresh}=await sb.from('wallets').select('*');
+  if(fresh){fresh.forEach(r=>{const p=players.find(pl=>pl.name===r.player_name);if(p)p.balance=parseFloat(r.balance)||0;});}
+  renderPlayers();
+  showMyBalance();
+}
+
+function showMyBalance(){
+  if(!myName)return;
+  const p=players.find(pl=>pl.name===myName);
+  if(!p)return;
+  const bar=document.getElementById('my-balance-bar');
+  const amt=document.getElementById('my-balance-amount');
+  const status=document.getElementById('my-balance-status');
+  const payBtn=document.getElementById('pay-btn');
+  bar.classList.add('show');
+  amt.textContent='$'+p.balance.toFixed(2);
+  if(p.balance<15){
+    amt.className='my-balance-amount low';
+    status.textContent='⚠️ Low balance! Please pay $50 to Eswar or Arun G';
+    payBtn.style.display='block';
+  } else {
+    amt.className='my-balance-amount ok';
+    status.textContent='Balance is healthy ✓';
+    payBtn.style.display='none';
+  }
+}
+
+async function submitPayment(){
+  if(!myName){showToast('Please RSVP first to identify yourself');return;}
+  const already=await sb.from('payments').select('*').eq('player_name',myName).eq('status','pending');
+  if(already.data&&already.data.length>0){showToast('You already have a pending payment! ⏳');return;}
+  await sb.from('payments').insert({player_name:myName,amount:50,status:'pending'});
+  // Store in fund entries too
+  await sb.from('fund_entries').insert({amount:50,entered_by:myName,notes:`Player payment — ${myName} paid $50`});
+  // Push notification to all (admins will see it)
+  await sendPushToAll(
+    '💰 Payment received — Action needed',
+    `${myName} has paid $50 — please confirm in the Admin tab!`
+  );
+  showToast('Payment notified! Admin will confirm shortly ✓');
+  document.getElementById('pay-btn').textContent="Payment pending... ⏳";
+  document.getElementById('pay-btn').disabled=true;
+}
+
+async function deductFeeFromWallets(day){
+  const going=Object.entries(rsvpData[day]).filter(([,v])=>v==='going').map(([k])=>k);
+  const guestList=guestData[day]||[];
+  const totalGuests=guestList.length;
+  const totalPeople=going.length+totalGuests;
+  if(totalPeople===0)return;
+  const bookedCourts=courtData[day]?courtData[day].length:0;
+  const totalCost=bookedCourts*RATE_PER_COURT;
+  const perPerson=totalCost/totalPeople;
+
+  // Load guests DB to know who brought whom
+  const {data:guestRecords}=await sb.from('guests').select('*').eq('day',day);
+
+  for(const name of going){
+    const p=players.find(pl=>pl.name===name);
+    if(!p)continue;
+    const prevBal=p.balance;
+
+    // Count how many guests this person brought
+    let guestCount=0;
+    if(guestRecords){
+      const myRecord=guestRecords.find(r=>r.brought_by===name);
+      if(myRecord){
+        try{guestCount=JSON.parse(myRecord.friends||'[]').length;}catch(e){}
+      }
+    }
+
+    // Deduct for self + guests
+    const myDeduction=perPerson*(1+guestCount);
+    const newBal=Math.max(0,p.balance-myDeduction);
+    p.balance=newBal;
+    await sb.from('wallets').upsert({
+      player_name:name,
+      balance:newBal,
+      prev_balance:prevBal,
+      last_deduction:myDeduction,
+      last_session:day,
+      updated_at:new Date().toISOString()
+    },{onConflict:'player_name'});
+  }
+  renderPlayers();
+  showMyBalance();
+}
+
+async function loadPendingPayments(){
+  const {data}=await sb.from('payments').select('*').eq('status','pending').order('created_at',{ascending:false});
+  return data||[];
+}
+
+async function confirmPayment(paymentId,playerName){
+  if(!verifyAdminPin())return;
+  const p=players.find(pl=>pl.name===playerName);
+  if(!p)return;
+  const newBal=p.balance+50;
+  p.balance=newBal;
+  await sb.from('wallets').upsert({player_name:playerName,balance:newBal,updated_at:new Date().toISOString()},{onConflict:'player_name'});
+  const adminName=document.getElementById('a1-name').textContent;
+  await sb.from('payments').update({status:'confirmed',confirmed_by:adminName,confirmed_at:new Date().toISOString()}).eq('id',paymentId);
+
+  showToast(playerName+' balance updated! ✓');
+  renderPlayers();
+  showMyBalance();
+  renderAdminWallet();
+}
+
+async function renderAdminWallet(){
+  const pending=await loadPendingPayments();
+  const walletTab=document.getElementById('wallet-pending-list');
+  if(!walletTab)return;
+  if(pending.length===0){walletTab.innerHTML='<div class="loading">No pending payments 👍</div>';}
+  else{
+    walletTab.innerHTML='';
+    pending.forEach(p=>{
+      const d=new Date(p.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+      const card=document.createElement('div');
+      card.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#0f172a;border-radius:12px;border:1px solid #1e293b;margin-bottom:8px';
+      card.innerHTML=`
+        <div>
+          <div style="font-size:14px;font-weight:500;color:#f1f5f9">${p.player_name}</div>
+          <div style="font-size:12px;color:#64748b;margin-top:2px">${d} · $${p.amount.toFixed(2)}</div>
+        </div>
+        <button onclick="confirmPayment(${p.id},'${p.player_name}')" style="padding:7px 14px;border-radius:8px;background:#10b981;color:#fff;border:none;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer">Confirm ✓</button>`;
+      walletTab.appendChild(card);
+    });
+  }
+  // Show all balances
+  const allBal=document.getElementById('wallet-all-balances');
+  if(!allBal)return;
+  allBal.innerHTML='';
+  const sorted=[...players].sort((a,b)=>a.balance-b.balance);
+  sorted.forEach(p=>{
+    const isLow=p.balance<15;
+    const card=document.createElement('div');
+    card.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0f172a;border-radius:12px;border:1px solid #1e293b;margin-bottom:6px';
+    card.innerHTML=`
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:32px;height:32px;border-radius:50%;background:${p.color.bg};color:${p.color.fg};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">${p.initials}</div>
+        <span style="font-size:14px;font-weight:500;color:#f1f5f9">${p.name}</span>
+      </div>
+      <span style="font-size:15px;font-weight:700;color:${isLow?'#ef4444':'#10b981'}">${isLow?'⚠️ ':''} $${p.balance.toFixed(2)}</span>`;
+    allBal.appendChild(card);
+  });
+}
+
+/* ---- Manual Cancel Session ---- */
+async function cancelSession(day){
+  if(!verifyAdminPin())return;
+  const confirm=window.confirm(`Cancel ${day} session? This will notify all players.`);
+  if(!confirm)return;
+  await sb.from('settings').upsert({key:'cancelled_'+day,value:'true'});
+  await sb.from('rsvps').delete().eq('day',day);
+  await sb.from('guests').delete().eq('day',day);
+  const dayLabel=day==='saturday'?'Saturday':'Tuesday';
+
+  flashScreen();
+  showToast(dayLabel+' session cancelled!');
+  loadRSVPs();
+  updateCancelledUI(day,true);
+}
+
+async function reinstateSession(day){
+  if(!verifyAdminPin())return;
+  await sb.from('settings').upsert({key:'cancelled_'+day,value:'false'});
+  showToast('Session reinstated! ✓');
+  updateCancelledUI(day,false);
+}
+
+function updateCancelledUI(day,cancelled){
+  const prefix=day==='saturday'?'sat':'tue';
+  const cancelledBar=document.getElementById(prefix+'-cancelled');
+  const cutoffBar=document.getElementById(prefix+'-cutoff-bar');
+  const badge=document.getElementById(prefix+'-badge');
+  const reinBtn=document.getElementById(prefix+'-reinstate-btn');
+  const cancelBtn=document.getElementById(prefix+'-cancel-btn');
+  if(cancelled){
+    cancelledBar.style.display='flex';
+    cutoffBar.style.display='none';
+    badge.className='badge badge-red';
+    badge.textContent='Cancelled';
+    if(reinBtn)reinBtn.style.display='block';
+    if(cancelBtn)cancelBtn.style.display='none';
+  } else {
+    cancelledBar.style.display='none';
+    if(reinBtn)reinBtn.style.display='none';
+    if(cancelBtn)cancelBtn.style.display='block';
+    badge.className=day==='saturday'?'badge badge-green':'badge badge-blue';
+    badge.textContent=day==='saturday'?'Open':'Upcoming';
+  }
+}
+
+/* ---- Monthly Summary ---- */
+async function getMyMonthlySummary(){
+  if(!myName)return null;
+  const now=new Date();
+  const monthStart=new Date(now.getFullYear(),now.getMonth(),1).toISOString();
+  const monthEnd=new Date(now.getFullYear(),now.getMonth()+1,0).toISOString();
+  const {data}=await sb.from('attendance').select('*')
+    .eq('player_name',myName)
+    .gte('created_at',monthStart)
+    .lte('created_at',monthEnd);
+  const sessions=data?data.length:0;
+  // Estimate spend: sessions * avg cost per session
+  const p=players.find(pl=>pl.name===myName);
+  const balance=p?p.balance:0;
+  return {sessions,balance};
+}
+
+async function showMonthlySummary(force=false){
+  if(!myName)return;
+  const now=new Date();
+  const lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  const isLastDay=now.getDate()===lastDay;
+  const lastShown=localStorage.getItem('lb_monthly_shown');
+  const monthKey=now.getFullYear()+'-'+now.getMonth();
+  if(!force&&(!isLastDay||lastShown===monthKey))return;
+  const summary=await getMyMonthlySummary();
+  if(!summary)return;
+  const monthName=now.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  document.getElementById('monthly-month').textContent=monthName+' recap for '+myName;
+  const p=players.find(pl=>pl.name===myName);
+  const bal=p?p.balance.toFixed(2):'0.00';
+  document.getElementById('monthly-content').innerHTML=`
+    <div class="monthly-row"><span class="monthly-lbl">Sessions played</span><span class="monthly-val">${summary.sessions}</span></div>
+    <div class="monthly-row"><span class="monthly-lbl">Current balance</span><span class="monthly-val" style="color:${parseFloat(bal)<15?'var(--red)':'#5DCAA5'}">$${bal}</span></div>
+    <div class="monthly-row"><span class="monthly-lbl">Status</span><span class="monthly-val">${parseFloat(bal)<15?'⚠️ Please top up':'✅ All good'}</span></div>`;
+  document.getElementById('monthly-popup').classList.add('show');
+  localStorage.setItem('lb_monthly_shown',monthKey);
+}
+
+function closeMonthly(){
+  document.getElementById('monthly-popup').classList.remove('show');
+}
+
+async function showAdminMonthlySummary(){
+  if(!verifyAdminPin())return;
+  const now=new Date();
+  const monthStart=new Date(now.getFullYear(),now.getMonth(),1).toISOString();
+  const {data}=await sb.from('attendance').select('*').gte('created_at',monthStart);
+  const counts={};
+  if(data)data.forEach(r=>{counts[r.player_name]=(counts[r.player_name]||0)+1;});
+  const monthName=now.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  document.getElementById('monthly-month').textContent='Admin view — '+monthName;
+  const sorted=[...players].sort((a,b)=>(counts[b.name]||0)-(counts[a.name]||0));
+  document.getElementById('monthly-content').innerHTML=
+    sorted.map(p=>`<div class="admin-monthly-row">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="av" style="background:${p.color.bg};color:${p.color.fg};width:28px;height:28px;font-size:10px">${p.initials}</div>
+        <span style="color:var(--text)">${p.name}</span>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">${counts[p.name]||0} sessions</div>
+        <div style="font-size:12px;color:${p.balance<15?'var(--red)':'#5DCAA5'}">$${p.balance.toFixed(2)}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('monthly-popup').classList.add('show');
+}
+
+/* ---- Name Picker ---- */
+function changeName(){
+  localStorage.removeItem('lb_name');
+  myName='';
+  showNamePicker();
+}
+
+function copyEmail(){
+  navigator.clipboard.writeText('arun.gedela@gmail.com').then(()=>{
+    const tick=document.getElementById('copy-tick');
+    tick.style.display='inline';
+    setTimeout(()=>tick.style.display='none',2000);
+  }).catch(()=>showToast('arun.gedela@gmail.com'));
+}
+
+function showNamePicker(){
+  const overlay=document.getElementById('name-picker');
+  if(!overlay){alert('Name picker not found!');return;}
+  const list=document.getElementById('name-picker-list');
+  list.innerHTML='';
+  
+  // Use players array or fallback to hardcoded list
+  const nameList=players.length>0?players.map(p=>p.name):[
+    'Aakash','Anand','Arun','Ashok','Bharath','Chaitanya',
+    'Eswar','Jagdeesh','Jatinder','Malli','Maruthi Dr','Naga',
+    'Navan','Raghu','Rakesh','Ram','Ravi','Sachin','Sai',
+    'Sandeep','Shailesh','Siva','Srinivas','Subash','Tarun','Vamsi'
+  ];
+
+  nameList.forEach((name,i)=>{
+    const p=players.find(pl=>pl.name===name);
+    const bg=p?p.color.bg:['rgba(29,158,117,0.2)','rgba(55,138,221,0.2)','rgba(186,117,23,0.2)','rgba(83,74,183,0.2)'][i%4];
+    const fg=p?p.color.fg:['#5DCAA5','#85B7EB','#FAC775','#7F77DD'][i%4];
+    const initials=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const btn=document.createElement('button');
+    btn.className='name-pick-btn';
+    btn.innerHTML=`<div class="name-pick-av" style="background:${bg};color:${fg}">${initials}</div><span>${name}</span>`;
+    btn.onclick=()=>selectMyName(name);
+    list.appendChild(btn);
+  });
+  overlay.style.display='flex';
+}
+
+function selectMyName(name){
+  myName=name;
+  localStorage.setItem('lb_name',name);
+  document.getElementById('name-picker').style.display='none';
+  document.getElementById('no-name-bar').style.display='none';
+  showMyBalance();
+  showToast('Welcome '+name+'! 🏸');
+  registerPlayerForNotifications();
+  checkNotificationStatus();
+}
+
+/* ---- History ---- */
+let historyData=[];
+
+async function loadHistoryNoPin(){
+  await renderHistoryData();
+}
+
+async function loadHistory(){
+  if(!verifyAdminPin()){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById('tab-sessions').classList.add('active');
+    document.querySelector('.nav-btn').classList.add('active');
+    showToast('Admin PIN required for History 🔐');
+    return;
+  }
+
+  const list=document.getElementById('history-list');
+  list.innerHTML='<div class="loading">Loading...</div>';
+  const {data}=await sb.from('attendance').select('*').order('created_at',{ascending:false});
+  if(!data||data.length===0){list.innerHTML='<div class="loading">No history yet.</div>';return;}
+  historyData=data;
+
+  // Populate player filter
+  const playerFilter=document.getElementById('history-player-filter');
+  playerFilter.innerHTML='<option value="">All players</option>';
+  players.forEach(p=>{
+    const opt=document.createElement('option');
+    opt.value=p.name;opt.textContent=p.name;
+    playerFilter.appendChild(opt);
+  });
+
+  // Populate month filter
+  const monthFilter=document.getElementById('history-month-filter');
+  const months=new Set(data.map(r=>new Date(r.created_at).toLocaleDateString('en-US',{month:'long',year:'numeric'})));
+  monthFilter.innerHTML='<option value="">All time</option>';
+  months.forEach(m=>{
+    const opt=document.createElement('option');
+    opt.value=m;opt.textContent=m;
+    monthFilter.appendChild(opt);
+  });
+
+  renderHistory(data);
+}
+
+function filterHistory(){
+  const playerFilter=document.getElementById('history-player-filter').value;
+  const monthFilter=document.getElementById('history-month-filter').value;
+  let filtered=historyData;
+
+  if(playerFilter)filtered=filtered.filter(r=>r.player_name===playerFilter);
+  if(monthFilter)filtered=filtered.filter(r=>new Date(r.created_at).toLocaleDateString('en-US',{month:'long',year:'numeric'})===monthFilter);
+
+  // Show summary if player selected
+  const summary=document.getElementById('history-summary');
+  if(playerFilter){
+    const totalSessions=new Set(filtered.map(r=>r.week+'_'+r.day)).size;
+    const totalSpent=filtered.reduce((sum,r)=>{
+      const courts=courtData[r.day]?courtData[r.day].length:2;
+      const sessionPlayers=historyData.filter(h=>h.week===r.week&&h.day===r.day).length;
+      return sum+(sessionPlayers>0?(courts*RATE_PER_COURT/sessionPlayers):0);
+    },0);
+    summary.style.display='block';
+    summary.innerHTML=`<strong style="color:var(--gold-bright)">${playerFilter}</strong> played <strong style="color:var(--gold-bright)">${totalSessions}</strong> session${totalSessions!==1?'s':''} · spent approx <strong style="color:var(--gold-bright)">$${totalSpent.toFixed(2)}</strong>${monthFilter?' in '+monthFilter:''}`;
+  } else {
+    summary.style.display='none';
+  }
+
+  renderHistory(filtered);
+}
+
+function renderHistory(data){
+  const list=document.getElementById('history-list');
+  // Group by week+day
+  const groups={};
+  data.forEach(r=>{
+    const key=r.week+'_'+r.day;
+    if(!groups[key])groups[key]={week:r.week,day:r.day,players:[],date:r.created_at};
+    if(!groups[key].players.includes(r.player_name))groups[key].players.push(r.player_name);
+  });
+
+  if(Object.keys(groups).length===0){list.innerHTML='<div class="loading">No sessions found.</div>';return;}
+
+  list.innerHTML='';
+  Object.values(groups).forEach(g=>{
+    const count=g.players.length;
+    const allPlayers=historyData.filter(r=>r.week===g.week&&r.day===g.day).length;
+    const courts=courtData[g.day]?courtData[g.day].length:2;
+    const totalCost=(courts*RATE_PER_COURT).toFixed(2);
+    const perPerson=allPlayers>0?(courts*RATE_PER_COURT/allPlayers).toFixed(2):'0.00';
+    const date=new Date(g.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    const dayLabel=g.day==='saturday'?'Saturday':'Tuesday';
+
+    const card=document.createElement('div');
+    card.className='history-card';
+    card.innerHTML=`
+      <div class="history-header">
+        <div><div class="history-day">${dayLabel}</div><div class="history-date">${date}</div></div>
+        <span class="badge badge-green">${allPlayers} players</span>
+      </div>
+      <div class="history-stat">Courts: <span>${courts}</span></div>
+      <div class="history-stat">Total cost: <span>$${totalCost}</span></div>
+      <div class="history-stat">Per person: <span>$${perPerson}</span></div>
+      <div style="font-size:12px;color:var(--text3);margin-top:8px;margin-bottom:6px">Who played:</div>
+      <div class="history-players">${g.players.map(name=>{
+        const p=players.find(pl=>pl.name===name);
+        const bg=p?p.color.bg:'rgba(29,158,117,0.2)';
+        const fg=p?p.color.fg:'#5DCAA5';
+        const init=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+        return `<div style="display:flex;align-items:center;gap:5px;padding:4px 8px;background:var(--surface2);border-radius:20px;font-size:12px;color:var(--text)"><div style="width:20px;height:20px;border-radius:50%;background:${bg};color:${fg};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600">${init}</div>${name}</div>`;
+      }).join('')}</div>`;
+    list.appendChild(card);
+  });
+}
+
+/* ---- Push Notifications ---- */
+async function sendPushNotificationAPI(payload){
+  try{
+    const resp=await fetch('https://vejgcmymbwdhriurhffm.supabase.co/functions/v1/send-notification',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer sb_publishable_wF5jkiYvHz33K8IV1isAug_djTEEymM',
+        'apikey':'sb_publishable_wF5jkiYvHz33K8IV1isAug_djTEEymM'
+      },
+      body:JSON.stringify(payload)
+    });
+    const data=await resp.json();
+    console.log('Push sent:',data);
+    return data;
+  }catch(e){
+    console.log('Push error:',e);
+  }
+}
+
+async function sendPushToAll(title, message){
+  await sendPushNotificationAPI({
+    app_id:OS_APP_ID,
+    headings:{"en":title},
+    contents:{"en":message},
+    included_segments:["All"],
+    url:"https://langleybadmintonboys.netlify.app"
+  });
+}
+
+async function scheduleSessionReminder(day, sessionHour, sessionMinute=0){
+  // Schedule 1 hour before session
+  const now=new Date();
+  const nextDay=getNextWeekday(day==='saturday'?6:2);
+  const reminderTime=new Date(nextDay);
+  reminderTime.setHours(sessionHour-1, sessionMinute, 0, 0);
+
+  // Convert to UTC timestamp for OneSignal
+  const sendAt=reminderTime.toISOString();
+  const dayLabel=day==='saturday'?'Saturday':'Tuesday';
+  const timeLabel=`${sessionHour}:${sessionMinute===0?'00':sessionMinute}${sessionHour<12?'AM':'PM'}`;
+
+  try{
+    await sendPushNotificationAPI({
+      app_id:OS_APP_ID,
+      headings:{"en":`🏸 Session in 1 hour!`},
+      contents:{"en":`${dayLabel} badminton starts at ${timeLabel}! See you at Surrey Badminton Club 🏸`},
+      included_segments:["All"],
+      send_after:sendAt,
+      url:"https://langleybadmintonboys.netlify.app"
+    });
+    showToast(`${dayLabel} reminder scheduled! ✓`);
+  }catch(e){console.log('Schedule error:',e);}
+}
+
+async function notifyAdminsOfRSVP(playerName, day, totalGoing){
+  const dayLabel=day==='saturday'?'Saturday':'Tuesday';
+  try{
+    await sendPushNotificationAPI({
+      app_id:OS_APP_ID,
+      headings:{"en":`🏸 New RSVP — ${dayLabel}`},
+      contents:{"en":`${playerName} is coming ${dayLabel}! (${totalGoing} total going)`},
+      included_segments:["All"],
+      url:"https://langleybadmintonboys.netlify.app"
+    });
+  }catch(e){console.log('Admin notify error:',e);}
+}
+async function sendPushNotification(title, message, playerNames=null){
+  // Build filters for specific players or send to all
+  let body={
+    app_id: OS_APP_ID,
+    headings: {"en": title},
+    contents: {"en": message},
+    url: "https://langleybadmintonboys.netlify.app"
+  };
+
+  if(playerNames&&playerNames.length>0){
+    // Send to specific players by their external_id (name)
+    body.include_aliases={"external_id": playerNames};
+    body.target_channel="push";
+  } else {
+    // Send to all subscribed players
+    body.included_segments=["All"];
+  }
+
+  try{
+    const resp=await fetch('https://onesignal.com/api/v1/notifications',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Basic '+OS_API_KEY
+      },
+      body:JSON.stringify(body)
+    });
+    const data=await resp.json();
+    return data;
+  }catch(e){
+    console.log('Notification error:',e);
+  }
+}
+
+async function enableNotifications(){
+  try{
+    if(!('Notification' in window)){
+      showToast('Notifications not supported on this browser');
+      return;
+    }
+    const permission=await Notification.requestPermission();
+    if(permission==='granted'){
+      showToast('Notifications enabled! ✓');
+      document.getElementById('notif-btn-bar').style.display='none';
+      // Also try OneSignal
+      if(window.OneSignalDeferred){
+        OneSignalDeferred.push(async function(OneSignal){
+          try{await OneSignal.User.PushSubscription.optIn();}catch(e){}
+        });
+      }
+      new Notification("Badminton Boys 🏸",{body:"Notifications enabled! You will get session reminders."});
+    } else {
+      showToast('Please allow notifications in your browser settings');
+    }
+  }catch(e){
+    showToast('Error: '+e.message);
+    console.log('Notif error:',e);
+  }
+}
+
+function checkNotificationStatus(){
+  const bar=document.getElementById('notif-btn-bar');
+  if(!bar)return;
+  if(!('Notification' in window)){bar.style.display='none';return;}
+  bar.style.display=Notification.permission==='granted'?'none':'block';
+}
+
+function registerPlayerForNotifications(){
+  if(!myName)return;
+  try{
+    OneSignalDeferred.push(async function(OneSignal){
+      try{
+        // Login with player name as external_id
+        await OneSignal.login(myName);
+        console.log('OneSignal logged in as:',myName);
+        // Also add name as a tag for targeting
+        await OneSignal.User.addTag('player_name', myName);
+        await OneSignal.User.addTag('is_admin', (myName==='Eswar'||myName==='Arun')?'true':'false');
+        const subId=OneSignal.User.PushSubscription.id;
+        if(subId){
+          await sb.from('settings').upsert({key:'os_'+myName,value:subId});
+          console.log('Subscription ID saved:',subId);
+        }
+      }catch(e){console.log('OS inner error:',e);}
+    });
+  }catch(e){console.log('OS register error:',e);}
+}
+
+async function saveManualOverrides(){
+  const hoursUsed=document.getElementById('manual-hours-used').value;
+  const collected=document.getElementById('manual-collected').value;
+  const owed=document.getElementById('manual-owed').value;
+  const net=document.getElementById('manual-net').value;
+  const monthKey=new Date().toISOString().slice(0,7);
+  const updates=[];
+  if(hoursUsed)updates.push({key:'manual_hours_used',value:hoursUsed});
+  if(collected)updates.push({key:'manual_collected_'+monthKey,value:collected});
+  if(owed)updates.push({key:'manual_owed_'+monthKey,value:owed});
+  if(net)updates.push({key:'manual_net_'+monthKey,value:net});
+  if(updates.length>0){
+    await sb.from('settings').upsert(updates);
+    showToast('Overrides saved! ✓');
+    // Clear inputs
+    ['manual-hours-used','manual-collected','manual-owed','manual-net'].forEach(id=>{
+      document.getElementById(id).value='';
+    });
+    loadArunFinances();
+  }
+}
+
+// ============================================================
+// FINANCIAL FUNCTIONS - CLEAN REWRITE
+// Logic:
+// - admin_funds = current available cash (set once, auto updated)
+// - Court payment: deducted from admin_funds, hours added to total
+// - Expense: deducted from admin_funds
+// - Player $50 confirmed: added to admin_funds
+// - collected_from_players = sum of confirmed $50 payments
+// ============================================================
+
+async function getSettings(){
+  const {data}=await sb.from('settings').select('*');
+  const map={};
+  if(data)data.forEach(s=>map[s.key]=s.value);
+  return map;
+}
+
+async function setSetting(key,value){
+  await sb.from('settings').upsert({key,value:String(value)});
+}
+
+async function saveArunFunds(){
+  const fundsInput=document.getElementById('admin-funds-input');
+  const val=parseFloat(fundsInput?fundsInput.value:'');
+  if(isNaN(val)||val<0){showToast('Enter a valid amount!');return;}
+  // Save both initial (static display) and running balance
+  // This does NOT affect court payments or expenses
+  await setSetting('admin_funds_initial', val.toFixed(2));
+  await setSetting('admin_funds', val.toFixed(2));
+  const adminName=document.getElementById('a2-name')?document.getElementById('a2-name').textContent:'Admin';
+  await sb.from('fund_entries').insert({amount:val,entered_by:adminName,notes:'Initial balance set'});
+  showToast('Balance set to $'+val.toFixed(2)+' ✓');
+  document.getElementById('admin-funds-input').value='';
+  loadArunFinances();
+  loadFundHistory();
+}
+
+function switchSessionTab(day){
+  const satCard=document.getElementById('sat-session-card');
+  const tueCard=document.getElementById('tue-session-card');
+  const satBtn=document.getElementById('tab-sat-btn');
+  const tueBtn=document.getElementById('tab-tue-btn');
+  if(day==='saturday'){
+    if(satCard)satCard.style.display='block';
+    if(tueCard)tueCard.style.display='none';
+    if(satBtn){satBtn.className='flex-1 py-2 rounded-lg text-sm font-semibold transition-all bg-emerald-600 text-white';}
+    if(tueBtn){tueBtn.className='flex-1 py-2 rounded-lg text-sm font-semibold transition-all text-slate-400';}
+  } else {
+    if(satCard)satCard.style.display='none';
+    if(tueCard)tueCard.style.display='block';
+    if(satBtn){satBtn.className='flex-1 py-2 rounded-lg text-sm font-semibold transition-all text-slate-400';}
+    if(tueBtn){tueBtn.className='flex-1 py-2 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white';}
+  }
+  localStorage.setItem('lb_session_tab',day);
+}
+
+function validateCourtPayment(){
+  const amount=parseFloat(document.getElementById('arun-paid-input').value);
+  const hours=parseFloat(document.getElementById('arun-hours-input').value);
+  const btn=document.getElementById('save-court-btn');
+  if(!btn)return;
+  const valid=!isNaN(amount)&&amount>0;
+  btn.disabled=!valid;
+  if(valid){
+    btn.className='w-full py-3 rounded-xl text-sm font-bold transition-all duration-200 bg-yellow-500 text-slate-900 cursor-pointer';
+    btn.style.opacity='1';
+    btn.textContent=!isNaN(hours)&&hours>0
+      ?`Save — $${amount.toFixed(2)} · ${hours} hrs`
+      :`Save — $${amount.toFixed(2)}`;
+  } else {
+    btn.className='w-full py-3 rounded-xl text-sm font-bold transition-all duration-200 bg-slate-800 text-slate-500 cursor-not-allowed';
+    btn.style.opacity='0.5';
+    btn.textContent='Enter amount to save';
+  }
+}
+
+function selectPaymentType(btn,type){
+  document.querySelectorAll('#payment-type-selector .court-pick-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const courtForm=document.getElementById('court-payment-form');
+  const expenseForm=document.getElementById('expense-payment-form');
+  if(courtForm)courtForm.style.cssText=type==='court'?'display:flex;flex-direction:column;gap:8px;margin-bottom:12px':'display:none';
+  if(expenseForm)expenseForm.style.cssText=type==='expense'?'display:flex;flex-direction:column;gap:8px;margin-bottom:12px':'display:none';
+}
+
+async function saveExpensePayment(){
+  const amount=parseFloat(document.getElementById('expense-amount-input').value);
+  const desc=document.getElementById('expense-desc-input').value.trim();
+  if(isNaN(amount)||amount<=0){showToast('Enter a valid amount!');return;}
+  if(!desc){showToast('Enter a description!');return;}
+  const adminName=document.getElementById('a2-name')?document.getElementById('a2-name').textContent:'Admin';
+  const s=await getSettings();
+  const currentFunds=parseFloat(s['admin_funds']||0);
+  const newFunds=Math.max(0,currentFunds-amount);
+  await setSetting('admin_funds',newFunds.toFixed(2));
+  await sb.from('fund_entries').insert({amount:-amount,entered_by:adminName,notes:`Expense: ${desc}`});
+  showToast('Expense $'+amount.toFixed(2)+' saved! ✓');
+  document.getElementById('expense-amount-input').value='';
+  document.getElementById('expense-desc-input').value='';
+  loadArunFinances();
+  loadFundHistory();
+}
+
+async function saveArunPayment(){
+  const amountInput=document.getElementById('arun-paid-input');
+  const hoursInput=document.getElementById('arun-hours-input');
+  if(!amountInput||!hoursInput){showToast('Error: form not found');return;}
+  const amount=parseFloat(amountInput.value);
+  const hours=parseFloat(hoursInput.value);
+  if(isNaN(amount)||amount<=0){showToast('Enter a valid court payment amount!');return;}
+  const adminName=document.getElementById('a2-name')?document.getElementById('a2-name').textContent:'Admin';
+  const s=await getSettings();
+
+  // Deduct from admin funds
+  const currentFunds=parseFloat(s['admin_funds']||0);
+  await setSetting('admin_funds',Math.max(0,currentFunds-amount).toFixed(2));
+
+  // Add hours cumulatively
+  if(!isNaN(hours)&&hours>0){
+    const prevTotal=parseFloat(s['hours_total']||0);
+    await setSetting('hours_total',(prevTotal+hours).toFixed(1));
+  }
+
+  // Track total paid to club
+  const prevPaid=parseFloat(s['total_paid_club']||0);
+  await setSetting('total_paid_club',(prevPaid+amount).toFixed(2));
+
+  // Save to fund history
+  await sb.from('fund_entries').insert({
+    amount:-amount,
+    entered_by:adminName,
+    notes:`Paid for court${!isNaN(hours)&&hours>0?' — '+hours+' hrs':''}`
+  });
+  showToast('Saved! $'+amount.toFixed(2)+((!isNaN(hours)&&hours>0)?' · '+hours+' hrs':'')+'✓');
+  document.getElementById('arun-paid-input').value='';
+  document.getElementById('arun-hours-input').value='';
+  validateCourtPayment();
+  loadArunFinances();
+  loadFundHistory();
+}
+
+async function loadArunFinances(){
+  const s=await getSettings();
+
+  // Core values
+  const adminFundsInitial=parseFloat(s['admin_funds_initial']||0); // static — what was set
+  const adminFunds=parseFloat(s['admin_funds']||0); // running balance
+  const totalPaidClub=parseFloat(s['total_paid_club']||0);
+  const hoursPurchased=parseFloat(s['hours_total']||0);
+
+  // Get total expenses from fund_entries
+  const {data:expEntries}=await sb.from('fund_entries').select('amount').like('notes','Expense:%');
+  const totalExpenses=expEntries?expEntries.reduce((sum,e)=>sum+Math.abs(parseFloat(e.amount||0)),0):0;
+
+  // Get total collected from confirmed player payments
+  const {data:confirmedPayments}=await sb.from('payments').select('amount').eq('status','confirmed');
+  const totalCollected=confirmedPayments?confirmedPayments.reduce((sum,p)=>sum+parseFloat(p.amount||0),0):0;
+
+  // Hours used = courts used per session × 2hrs (pulled from saved session data)
+  const {data:attData}=await sb.from('attendance').select('week,day');
+  const sessionMap={};
+  if(attData)attData.forEach(r=>{const k=r.week+'_'+r.day;if(!sessionMap[k])sessionMap[k]={week:r.week,day:r.day};});
+  let hoursUsed=0;
+  for(const session of Object.values(sessionMap)){
+    const key='session_courts_'+session.week+'_'+session.day;
+    const courts=s[key]?parseInt(s[key]):(session.day==='saturday'?3:2);
+    hoursUsed+=courts*2;
+  }
+  const hoursRemaining=Math.max(0,hoursPurchased-hoursUsed);
+
+
+
+  // Update display
+  const setEl=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+  setEl('admin-funds-display','$'+adminFundsInitial.toFixed(2));
+  setEl('arun-paid-display',totalPaidClub>0?'−$'+totalPaidClub.toFixed(2):'—');
+  setEl('arun-hours-display',hoursPurchased>0?hoursPurchased.toFixed(1)+' hrs':'—');
+  setEl('arun-hours-used',hoursUsed>0?'−'+hoursUsed+' hrs':'—');
+  setEl('arun-expenses',totalExpenses>0?'−$'+totalExpenses.toFixed(2):'—');
+  setEl('arun-collected',totalCollected>0?'+$'+totalCollected.toFixed(2):'—');
+  // Current available = admin funds + collected from players
+  const currentAvailable=adminFunds+totalCollected;
+  setEl('arun-net','$'+currentAvailable.toFixed(2));
+
+  const remEl=document.getElementById('arun-hours-remaining');
+  if(remEl){
+    if(hoursPurchased===0){
+      remEl.textContent='—';
+      remEl.style.color='#64748b';
+    } else {
+      remEl.textContent=hoursRemaining.toFixed(1)+' hrs';
+      remEl.style.color=hoursRemaining<=4?'#ef4444':hoursRemaining<=10?'#f59e0b':'#10b981';
+    }
+  }
+
+  const netEl=document.getElementById('arun-net');
+  if(netEl){
+    netEl.textContent=(net>=0?'+$':'−$')+Math.abs(net).toFixed(2);
+    netEl.style.color=net>=0?'#5DCAA5':'var(--red)';
+  }
+}
+
+async function loadFundHistory(){
+  const {data}=await sb.from('fund_entries').select('*').order('created_at',{ascending:false}).limit(20);
+  const list=document.getElementById('fund-history-list');
+  if(!list)return;
+  if(!data||data.length===0){list.innerHTML='<div class="loading">No entries yet</div>';return;}
+  list.innerHTML='';
+  data.forEach(r=>{
+    const d=new Date(r.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    const t=new Date(r.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    const isNeg=r.amount<0;
+    const card=document.createElement('div');
+    card.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(212,175,55,0.1)';
+    card.innerHTML=`
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--text)">${r.notes||'Fund entry'}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">${d} ${t} · ${r.entered_by}</div>
+      </div>
+      <span style="font-size:15px;font-weight:700;color:${isNeg?'var(--red)':'#5DCAA5'}">${isNeg?'-':'+'} $${Math.abs(r.amount).toFixed(2)}</span>`;
+    list.appendChild(card);
+  });
+}
+
+async function showMonthlyReport(){
+  const now=new Date();
+  const monthStart=new Date(now.getFullYear(),now.getMonth(),1).toISOString();
+  const monthName=now.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  const {data}=await sb.from('attendance').select('*').gte('created_at',monthStart);
+  const {data:wallets}=await sb.from('wallets').select('*');
+
+  const sessions=new Set(data?data.map(r=>r.week+'_'+r.day):[]).size;
+  const totalPlayers=data?data.length:0;
+  const totalCost=sessions*courtData['saturday'].length*RATE_PER_COURT;
+  const totalBalances=wallets?wallets.reduce((s,w)=>s+parseFloat(w.balance||0),0):0;
+
+  document.getElementById('monthly-month').textContent='Admin Report — '+monthName;
+  document.getElementById('monthly-content').innerHTML=`
+    <div class="monthly-row"><span class="monthly-lbl">Sessions played</span><span class="monthly-val">${sessions}</span></div>
+    <div class="monthly-row"><span class="monthly-lbl">Total player attendances</span><span class="monthly-val">${totalPlayers}</span></div>
+    <div class="monthly-row"><span class="monthly-lbl">Estimated court costs</span><span class="monthly-val" style="color:var(--red)">-$${totalCost.toFixed(2)}</span></div>
+    <div class="monthly-row"><span class="monthly-lbl">Total balances (all players)</span><span class="monthly-val" style="color:#5DCAA5">$${totalBalances.toFixed(2)}</span></div>
+    <div class="monthly-row"><span class="monthly-lbl">Avg players per session</span><span class="monthly-val">${sessions>0?Math.round(totalPlayers/sessions):0}</span></div>`;
+  document.getElementById('monthly-popup').classList.add('show');
+}
+
+async function scheduleReminders(){
+  // Saturday always 7am → remind at 6am
+  await scheduleSessionReminder('saturday',7,0);
+  // Tuesday — get admin set time
+  const tueStart=document.getElementById('tue-start');
+  const tueTime=tueStart?tueStart.value:'7:00 PM';
+  const tueHour=tueTime.includes('6:')?18:19; // 6pm=18, 7pm=19
+  await scheduleSessionReminder('tuesday',tueHour,0);
+  showToast('Both reminders scheduled! ✓');
+}
+
+async function notifyLowBalancePlayers(){
+  const lowPlayers=players.filter(p=>p.balance<15);
+  if(lowPlayers.length===0){showToast('No players with low balance!');return;}
+  const names=lowPlayers.map(p=>p.name);
+  await sendPushToAll(
+    '⚠️ Low balance — Badminton Boys',
+    'Your balance is below $15. Please top up $50 with Eswar or Arun! 🏸'
+  );
+  showToast(`Notified ${names.length} player${names.length>1?'s':''}! ✓`);
+}
+
+async function broadcastToAll(message){
+  if(!message){
+    message=prompt('Enter message to send to all players:');
+    if(!message)return;
+  }
+  await sendPushToAll('🏸 Badminton Boys', message);
+  showToast('Broadcast sent to all players! ✓');
+}
+
+async function notifySessionReminder(day){
+  const dayLabel=day==='saturday'?'Saturday':'Tuesday';
+  const going=Object.entries(rsvpData[day]).filter(([,v])=>v==='going').map(([k])=>k);
+  if(going.length===0){showToast('No players RSVPd for '+dayLabel);return;}
+  await sendPushToAll(
+    '🏸 Session in 1 hour!',
+    `${dayLabel} badminton starts soon! See you at Surrey Badminton Club 🏸`
+  );
+  showToast('Reminder sent to '+going.length+' players! ✓');
+}
+
+/* ---- Animations & Visual ---- */
+const QUOTES=[
+  "Champions train, losers complain! 🏸",
+  "Every session makes you better! 💪",
+  "Smash it like you mean it! 🏸",
+  "Show up. Play hard. Repeat. 🔥",
+  "The court is calling! 🏸",
+  "Good players practice until they get it right. Great players practice until they can't get it wrong! 💎",
+  "Sweat now, shine later! ⚡",
+  "One more rally, one more win! 🏆",
+  "Badminton is life! 🏸",
+  "Play like a champion today! 👑"
+];
+
+function showDailyQuote(){
+  const idx=new Date().getDate()%QUOTES.length;
+  const el=document.getElementById('daily-quote');
+  if(el)el.textContent='💬 '+QUOTES[idx];
+}
+
+function flyShuttlecock(){
+  const el=document.createElement('div');
+  el.className='shuttle-fly';
+  el.textContent='🏸';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1600);
+}
+
+function launchFirework(x,y){
+  const colors=['#FFD700','#FF6B6B','#4ECDC4','#45B7D1','#96CEB4','#FFEAA7','#DDA0DD','#FF8C00','#00CED1','#FF1493'];
+  const container=document.createElement('div');
+  container.className='firework-container';
+  container.style.cssText=`left:${x}px;top:${y}px`;
+  const numParticles=24;
+  for(let i=0;i<numParticles;i++){
+    const angle=(i/numParticles)*360;
+    const distance=60+Math.random()*80;
+    const rad=angle*(Math.PI/180);
+    const tx=Math.cos(rad)*distance;
+    const ty=Math.sin(rad)*distance;
+    const p=document.createElement('div');
+    p.className='firework-particle';
+    p.style.cssText=`
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      box-shadow:0 0 6px 2px ${colors[Math.floor(Math.random()*colors.length)]};
+      --tx:${tx}px;--ty:${ty}px;
+      animation-duration:${0.6+Math.random()*0.6}s;
+      animation-delay:${Math.random()*0.2}s;
+      width:${4+Math.random()*6}px;height:${4+Math.random()*6}px;
+    `;
+    container.appendChild(p);
+  }
+  document.body.appendChild(container);
+  setTimeout(()=>container.remove(),1200);
+}
+
+function showFireworks(){
+  const positions=[
+    {x:window.innerWidth*0.2,y:window.innerHeight*0.3},
+    {x:window.innerWidth*0.5,y:window.innerHeight*0.2},
+    {x:window.innerWidth*0.8,y:window.innerHeight*0.3},
+    {x:window.innerWidth*0.3,y:window.innerHeight*0.5},
+    {x:window.innerWidth*0.7,y:window.innerHeight*0.5},
+    {x:window.innerWidth*0.5,y:window.innerHeight*0.4},
+  ];
+  positions.forEach((pos,i)=>{
+    setTimeout(()=>launchFirework(pos.x,pos.y),i*200);
+  });
+  // Second wave
+  setTimeout(()=>{
+    positions.forEach((pos,i)=>{
+      setTimeout(()=>launchFirework(
+        pos.x+(Math.random()-0.5)*100,
+        pos.y+(Math.random()-0.5)*100
+      ),i*150);
+    });
+  },800);
+}
+
+function flashScreen(){
+  const el=document.createElement('div');
+  el.className='screen-flash';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1600);
+}
+
+function updateProgressBar(day){
+  const going=Object.values(rsvpData[day]).filter(v=>v==='going').length;
+  const guests=(guestData[day]||[]).length;
+  const total=going+guests;
+  const courts=courtData[day]?courtData[day].length:3;
+  const maxPlayers=courts*4; // 4 players per court (doubles)
+  const pct=Math.min(100,Math.round((total/maxPlayers)*100));
+  const prefix=day==='saturday'?'sat':'tue';
+  const fill=document.getElementById(prefix+'-progress-fill');
+  const label=document.getElementById(prefix+'-progress-label');
+  const maxLabel=document.getElementById(prefix+'-progress-max');
+  if(fill)fill.style.width=pct+'%';
+  if(label)label.textContent=total+' going';
+  if(maxLabel)maxLabel.textContent='Max '+maxPlayers+' ('+courts+' courts)';
+  // Confetti when full!
+  if(total===maxPlayers)showFireworks();
+}
+
+function toggleTheme(){
+  document.body.classList.toggle('light-mode');
+  const btn=document.getElementById('theme-btn');
+  const isLight=document.body.classList.contains('light-mode');
+  if(btn)btn.textContent=isLight?'🌙':'☀️';
+  localStorage.setItem('lb_theme',isLight?'light':'dark');
+}
+
+function loadTheme(){
+  const saved=localStorage.getItem('lb_theme');
+  if(saved==='light'){
+    document.body.classList.add('light-mode');
+    const btn=document.getElementById('theme-btn');
+    if(btn)btn.textContent='🌙';
+  }
+}
+
+async function loadCrownPlayer(){
+  const {data}=await sb.from('attendance').select('player_name');
+  if(!data)return;
+  const counts={};
+  data.forEach(r=>{counts[r.player_name]=(counts[r.player_name]||0)+1;});
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  if(top){
+    const el=document.getElementById('crown-player-name');
+    if(el)el.textContent='👑 '+top[0]+' ('+top[1]+' sessions)';
+  }
+}
+
+/* ---- Init ---- */
+async function init(){
+  myName=(localStorage.getItem('lb_name')||'').trim();
+  loadTheme();
+  updateSessionVisibility();
+  // Restore session tab
+  const savedTab=localStorage.getItem('lb_session_tab')||'saturday';
+  switchSessionTab(savedTab);
+  injectDates();
+  // Default Saturday courts to 2,3,4 if not set in DB
+if(!courtData.saturday||courtData.saturday.length===0)courtData.saturday=[2,3,4];
+  buildCourts('sat-courts','saturday');
+  buildCourts('tue-courts','tuesday');
+  try{
+    await loadSettings();
+    await loadPlayers();
+    await loadWallets();
+    await loadRSVPs();
+
+    setupRealtime();
+    checkAutoReset();
+    showMyBalance();
+    showMonthlySummary();
+    if(!myName){
+      document.getElementById('no-name-bar').style.display='block';
+    } else {
+      document.getElementById('no-name-bar').style.display='none';
+      registerPlayerForNotifications();
+      checkNotificationStatus();
+    }
+    updateSessionVisibility();
+    // Check cutoffs and auto reset every minute
+    setInterval(checkCutoffs,60000);
+    setInterval(checkAutoReset,60000);
+    setInterval(updateSessionVisibility,60000);
+  }catch(e){
+    console.log('DB error:',e);
+    renderPlayers();
+    document.getElementById('sat-attend-info').textContent='No RSVPs yet';
+    document.getElementById('tue-attend-info').textContent='No RSVPs yet';
+  }
+}
+
+// Add attendance table setup note
+async function ensureAttendanceTable(){
+  try{await sb.from('attendance').select('id').limit(1);}
+  catch(e){console.log('attendance table may need setup');}
+}
+
+init();
+ensureAttendanceTable();
+
+</script>
